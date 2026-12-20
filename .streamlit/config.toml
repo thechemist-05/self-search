@@ -33,7 +33,7 @@ codeFont = "monospace"
 baseRadius = "0.5rem"
 buttonRadius = "0.5rem"
 headingFontSizes = ["2.75rem", "2rem", "1.5rem", "1.125rem", "1rem", "0.875rem"]
-headingFontWeights = [750, 700, 650, 700, 600, 600]
+headingFontWeights = [500, 500, 500, 600, 600, 600]
 # Alert colours follow the same jobs as the palette.
 yellowBackgroundColor = "#FBF0D6"    # mustard tint: caution / offline / fallback
 yellowTextColor = "#6B4B00"

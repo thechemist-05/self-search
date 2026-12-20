@@ -84,7 +84,7 @@ class TestClaims:
     def test_validation_banner(self) -> None:
         banner = validation_banner(_response())
         assert banner.startswith("Only 1 of 3 claims are backed by the cited reviews")
-        assert "1 cite a missing review" in banner and "marked ⚠️" in banner
+        assert "1 cite a missing review" in banner and "marked Not verified" in banner
         valid = _response(support_report={"is_valid": True, "claim_results": []})
         assert validation_banner(valid) is None
         assert "unverified" in validation_banner(_response(support_report=None))

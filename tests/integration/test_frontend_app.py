@@ -347,7 +347,7 @@ class TestRedesign:
         client = FakeClient()
         at = _app(client)
         text = _text(at)
-        assert "Find exactly what you have in mind." in text  # one-sentence hero, before the first search
+        assert "Find the saree, jhumkas or heels you have in mind" in text  # one-sentence hero, before the first search
         for gone in ("evidence first", "validation status", "meet every applied requirement", "research prototype ·"):
             assert gone not in text.replace("Academic research prototype ·", "")
         assert '<style>' in str([m.value for m in at.markdown])
@@ -357,7 +357,7 @@ class TestRedesign:
         assert client.named("chat")[-1][1] == "shoes under $100"
         at2 = _app(FakeClient())
         at2.button(key="example-0").click().run()
-        assert at2.session_state["messages"][0]["text"] == "running shoes under ₹3000"
+        assert at2.session_state["messages"][0]["text"] == "running shoes under ₹3,000"
 
     def test_currency_clarification_shows_why_and_no_products(self) -> None:
         at = _say(_app(FakeClient([CURRENCY_CLARIFY])), "shoe under $60")
@@ -606,7 +606,7 @@ class TestEditorialLayout:
         at = _say(_app(FakeClient()), "backpack")
         at.button(key="new-search").click().run()
         assert at.session_state["messages"] == [] and at.session_state["session_id"] is None
-        assert "Find exactly what you have in mind." in _text(at)
+        assert "Find the saree, jhumkas or heels you have in mind" in _text(at)
         assert not [b for b in at.button if b.key == "new-search"]  # only shown once there is something to reset
 
     def test_zero_matches_offer_separate_broader_searches(self) -> None:

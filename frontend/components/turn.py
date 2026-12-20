@@ -99,10 +99,10 @@ def render_turn(index: int, response: dict[str, Any]) -> None:
     if response.get("smalltalk_response"):
         st.markdown(escape_md(response["smalltalk_response"]))
     if response.get("clarification_question"):
-        st.info(response["clarification_question"], icon="💬")
+        st.info(response["clarification_question"], icon=":material/help:")
     view = constraint_view(response)
     for label, reason in (view.not_applied if view else []):
-        st.warning(f"Not applied: {label}. {reason}".strip(), icon="⚠️")
+        st.warning(f"Not applied: {label}. {reason}".strip(), icon=":material/warning:")
 
     if not answer:
         return
@@ -110,13 +110,13 @@ def render_turn(index: int, response: dict[str, Any]) -> None:
     # Notices that prevent a misleading reading stay visible (never inside an expander).
     notice = generation_notice(response)
     if notice:
-        st.warning(notice, icon="🔌")
+        st.warning(notice, icon=":material/cloud_off:")
     banner = validation_banner(response)
     if banner:
-        st.error(banner, icon="⚠️")
+        st.error(banner, icon=":material/error:")
     insufficient = insufficient_notice(response)
     if insufficient:
-        st.warning(insufficient, icon="ℹ️")
+        st.warning(insufficient, icon=":material/info:")
 
     summary = answer.get("summary", "")
     products = response.get("products") or []
@@ -129,7 +129,7 @@ def render_turn(index: int, response: dict[str, Any]) -> None:
     elif response.get("result_product_ids"):
         st.warning("Product details could not be loaded for this answer.")
     else:
-        st.info("No products match. Try removing a filter or describing what you need differently.", icon="🔎")
+        st.info("No products match. Try removing a filter or describing what you need differently.", icon=":material/search_off:")
 
     if response.get("intent") == "COMPARE" and len(products) >= 2:
         st.markdown('<div class="ss-section">Comparison</div>', unsafe_allow_html=True)
@@ -173,11 +173,17 @@ def _image(card: dict[str, Any], accent: str) -> None:
 def _claim_line(c: ClaimView, compact: bool = False) -> str:
     """Claim with its status as a worded pill (colour is never the only signal)."""
     label = ("Backed by reviews" if c.supported else "Not verified") if compact else c.label
-    cites = ", ".join(c.evidence_ids) if c.evidence_ids else "no citation"
     return (
-        f'<div class="ss-claim">{chip(c.icon + " " + html_text(label), claim_tone(c.status))} '
-        f'{html_text(strip_foreign_prices(c.text))} <span class="ss-cite">[{html_text(cites)}]</span></div>'
+        f'<div class="ss-claim">{chip(html_text(label), claim_tone(c.status))} '
+        f'{html_text(strip_foreign_prices(c.text))} {_refs(c.evidence_ids)}</div>'
     )
+
+
+def _refs(evidence_ids: list[str]) -> str:
+    """Cited review IDs as small mono tags (R1, R2...), or a muted note when nothing is cited."""
+    if not evidence_ids:
+        return '<span class="ss-cite-none">No citation</span>'
+    return '<span class="ss-cite">' + "".join(f'<span class="ss-ref">{html_text(e)}</span>' for e in evidence_ids) + "</span>"
 
 
 def _card(
@@ -201,16 +207,15 @@ def _card(
         if card.get("price_status") == "estimated" and card.get("estimated_price"):
             price += chip("≈ " + _h(ESTIMATE_NOTE), "warn")
         elif source_price_note(card):
-            price += chip(_h(source_price_note(card)))
+            price += f'<span class="ss-price-note">{_h(source_price_note(card))}</span>'
         st.markdown(price, unsafe_allow_html=True)
 
         rating = rating_label(card.get("catalog_rating"), card.get("catalog_rating_count"))
         reviews = local_reviews_label(card.get("local_review_count", 0))
         st.markdown(f'<div class="ss-meta">{html_text(rating)} · {html_text(reviews)}</div>', unsafe_allow_html=True)
-        details = card_details(card)
-        if details:
-            st.markdown(f'<div class="ss-details">{" · ".join(html_text(d) for d in details)}</div>',
-                        unsafe_allow_html=True)
+        # Always one details row (empty when there are none), so cards in a row line up.
+        line = " · ".join(html_text(d) for d in card_details(card))
+        st.markdown(f'<div class="ss-details" title="{line}">{line}</div>', unsafe_allow_html=True)
 
         for c in (rec.why if rec else [])[:MAX_CARD_CLAIMS]:
             st.markdown(_claim_line(c, compact=True), unsafe_allow_html=True)
@@ -220,7 +225,7 @@ def _card(
                  help=f"Ask a question about {title}", width="stretch", icon=":material/chat:")
         cmp_key = f"cmp-{index}-{pid}"
         b.checkbox("Compare", key=cmp_key, value=pid in st.session_state["compare_selection"],
-                   on_change=state.toggle_compare, args=(pid, cmp_key), help=f"Add {title} to the comparison")
+                   on_change=state.toggle_compare, args=(pid, cmp_key))
 
         with st.expander("Reviews and details"):
             _details(index, card, rec, evidence, active_filters)
@@ -249,9 +254,10 @@ def _details(
     if items:
         st.markdown('<div class="ss-label">Reviews used</div>', unsafe_allow_html=True)
         for item in items:
-            stars = f"{item['rating']:.0f}★ " if item.get("rating") is not None else ""
-            verified = " · verified purchase" if item.get("verified") else ""
-            st.caption(f"{escape_md(item['evidence_id'])} · {stars}{verified}")
+            meta = [f"{item['rating']:.0f}★"] if item.get("rating") is not None else []
+            meta += ["Verified purchase"] if item.get("verified") else []
+            st.markdown(f'<div class="ss-review-meta"><span class="ss-ref">{_h(item["evidence_id"])}</span>'
+                        f'{_h(" · ".join(meta))}</div>', unsafe_allow_html=True)
             st.markdown("> " + escape_md(strip_foreign_prices(item["text"])))
 
     note = estimate_note(card) or conversion_note(card)
@@ -271,6 +277,6 @@ def _details(
         st.caption("No reviews for this product.")
     for r in reviews:
         stars = f"{r['rating']:.0f}★" if r.get("rating") is not None else "unrated"
-        verified = " · verified purchase" if r.get("verified") else ""
+        verified = " · Verified purchase" if r.get("verified") else ""
         st.caption(f"{stars}{verified} · {r.get('review_date') or 'undated'}")
         st.markdown("> " + escape_md(strip_foreign_prices(r.get("text", ""))))

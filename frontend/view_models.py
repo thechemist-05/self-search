@@ -150,7 +150,7 @@ def validation_banner(response: dict[str, Any]) -> Optional[str]:
         extras.append(f"{report['cross_product_mismatches']} cite a review of another product")
     text = f"Only {supported} of {total} claims are backed by the cited reviews"
     text += f" ({'; '.join(extras)})." if extras else "."
-    return text + " Unbacked claims are marked ⚠️."
+    return text + " Unbacked claims are marked Not verified."
 
 
 def insufficient_notice(response: dict[str, Any]) -> Optional[str]:

@@ -43,7 +43,7 @@ from frontend.view_models import (  # noqa: E402
 # Examples for the Fashion catalogue (Amazon Reviews 2023), including the Indian ethnic wear
 # and earrings added on 2026-10-23. Budgets are in rupees, like every price shown.
 EXAMPLES = [
-    "running shoes under ₹3000",
+    "running shoes under ₹3,000",
     "red silk saree under ₹3,000",
     "bridal jhumkas under ₹1,500",
     "festive lehenga",
@@ -53,7 +53,7 @@ EXAMPLES = [
 SEARCH_INTENTS = ("PRODUCT_SEARCH", "REFINE_SEARCH")
 SUMMARY_POLL_S = 2.0
 
-st.set_page_config(page_title="Self Search", page_icon="🛍️", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="Self Search", page_icon=":material/checkroom:", layout="wide", initial_sidebar_state="collapsed")
 st.markdown(CSS, unsafe_allow_html=True)
 state.init_state()
 ss = st.session_state
@@ -70,8 +70,8 @@ st.markdown('<div class="ss-rule"></div>', unsafe_allow_html=True)
 # ---- Hero (only before the first search) ---------------------------------------
 if not ss["messages"] and not ss["pending"]:
     st.markdown(
-        '<div class="ss-eyebrow">Product discovery · backed by real reviews</div>'
-        '<h1 class="ss-hero-title">Find exactly what you have in mind.</h1>'
+        '<div class="ss-eyebrow">Fashion search, backed by customer reviews</div>'
+        '<h1 class="ss-hero-title">Find the saree, jhumkas or heels you have in mind</h1>'
         '<p class="ss-hero-sub">Describe it in your own words, with colour, budget or brand, and see only '
         "the products that match, with the customer reviews behind every claim.</p>",
         unsafe_allow_html=True,
@@ -84,7 +84,7 @@ with st.form("hero-search", clear_on_submit=True, border=False):
     q.text_input(
         "Search", key="hero-query", label_visibility="collapsed",
         placeholder=(f"Ask about {asking['title'][:60]}…" if asking
-                     else "Try “red silk saree”, “bridal jhumkas under ₹1,500” or “black heels”"),
+                     else "Describe what you're looking for"),
     )
     go.form_submit_button("Search", type="primary", on_click=state.submit_from, args=("hero-query",),
                           disabled=health is None, icon=":material/search:", width="stretch")
@@ -141,9 +141,9 @@ if chip_row:
 
 # ---- Problems only -------------------------------------------------------------
 if health is None:
-    st.error("Self Search is not reachable. Start the backend, then reload this page.", icon="🚫")
+    st.error("Self Search is not reachable. Start the backend, then reload this page.", icon=":material/error:")
 elif health.get("ollama") != "available":
-    st.warning("The AI model is offline, so answers are built directly from the reviews.", icon="🔌")
+    st.warning("The AI model is offline, so answers are built directly from the reviews.", icon=":material/cloud_off:")
 
 while ss["flash"]:
     level, text = ss["flash"].pop(0)
@@ -166,13 +166,13 @@ def _summary_action(index: int, response: dict, status: object) -> None:
         _summary_progress(index)
         return
     if status == "error":
-        st.warning(f"The summary could not be generated. {ss['summaries'][index]['error']}", icon="⚠️")
+        st.warning(f"The summary could not be generated. {ss['summaries'][index]['error']}", icon=":material/warning:")
         st.button("Try again", key=f"summarise-retry-{index}", on_click=state.request_summary, args=(index,),
                   icon=":material/refresh:")
         return
     if summary_available(response):
         st.button("Summarise reviews", key=f"summarise-{index}", on_click=state.request_summary, args=(index,),
-                  icon=":material/auto_awesome:", help="The local AI model summarises reviews of the top matches")
+                  icon=":material/reviews:", help="The local AI model summarises reviews of the top matches")
 
 
 def _exchange(index: int, question: str, reply: dict, latest: bool) -> None:
