@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-CLI script to ingest data from HuggingFace into the Self Search database.
+CLI script to ingest data from HuggingFace into the Shelf Sense database.
 
 Usage:
     python scripts/ingest_data.py [--categories Electronics Sports_and_Outdoors]
@@ -29,7 +29,7 @@ from src.db.migrations import run_migrations
 
 def main() -> None:
     """Run the data ingestion pipeline."""
-    parser = argparse.ArgumentParser(description="Ingest data into Self Search database")
+    parser = argparse.ArgumentParser(description="Ingest data into Shelf Sense database")
     parser.add_argument(
         "--categories",
         nargs="+",

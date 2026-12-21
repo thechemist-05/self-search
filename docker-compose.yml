@@ -1,7 +1,7 @@
 version: "3.8"
 
 # Security: published ports bind to 127.0.0.1 so the services are reachable
-# only from this machine, not the local network. Self Search has no per-user
+# only from this machine, not the local network. Shelf Sense has no per-user
 # authentication; see docs/deployment.md before exposing it more widely
 # (at minimum set API_KEY and bind to a specific trusted interface).
 

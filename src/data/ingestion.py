@@ -1,5 +1,5 @@
 """
-Data ingestion pipeline for Self Search.
+Data ingestion pipeline for Shelf Sense.
 
 Downloads product and review data from HuggingFace datasets,
 validates, transforms, deduplicates, and loads into SQLite.

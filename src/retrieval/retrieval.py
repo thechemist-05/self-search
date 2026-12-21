@@ -1,5 +1,5 @@
 # src/retrieval/retrieval.py
-"""High‑level retrieval API for Self Search (Phase 4).
+"""High‑level retrieval API for Shelf Sense (Phase 4).
 
 Provides:
 1. Low-level vector retrieval via ``retrieve(query, k)`` for backward compatibility.

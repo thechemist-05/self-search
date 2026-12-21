@@ -1,4 +1,4 @@
-# ShelfSense: Evidence-Grounded Conversational Product Discovery Assistant
+# Shelf Sense: Evidence-Grounded Conversational Product Discovery Assistant
 
 *Master specification and operating contract for Google Antigravity*
 
@@ -43,9 +43,9 @@ PROPOSE  ->  WAIT FOR APPROVAL  ->  IMPLEMENT  ->  TEST  ->  REPORT  ->  WAIT FO
 
 ## 1. Project overview
 
-**Name:** ShelfSense **Tagline:** *Tell it what you want. It shows you the products, and proves why.*
+**Name:** Shelf Sense **Tagline:** *Tell it what you want. It shows you the products, and proves why.*
 
-ShelfSense is a conversational shopping assistant. A user describes what they want in natural language (for example, *"a lightweight waterproof backpack for daily commute under 3000 rupees"*). The chatbot understands the request, finds matching products from a local product catalogue, **shows them as visual product cards**, and explains why each product fits, using evidence from real customer reviews and product data.
+Shelf Sense is a conversational shopping assistant. A user describes what they want in natural language (for example, *"a lightweight waterproof backpack for daily commute under 3000 rupees"*). The chatbot understands the request, finds matching products from a local product catalogue, **shows them as visual product cards**, and explains why each product fits, using evidence from real customer reviews and product data.
 
 The core idea: the LLM is **not** the database, **not** the search engine, and **not** the source of truth. It is only the language layer. All facts come from retrieved data, and every factual claim shown to the user must be traceable to evidence.
 
@@ -56,7 +56,7 @@ The core idea: the LLM is **not** the database, **not** the search engine, and *
 - Ask follow-up questions ("does it run small?", "anything cheaper?", "show only black ones").
 - Compare two or more products side by side.
 - Read an evidence-backed summary of reviews (pros, cons, recurring complaints).
-- ~~Save products to a wishlist and keep a personal preference profile that improves later results.~~ **Removed by amendment (2026-10-21):** ShelfSense has no user profiles, wishlist, preferences, feedback or personalised ranking; F10 and the `PERSONAL` intent no longer apply. The profile tables remain until a separate, approved database cleanup.
+- ~~Save products to a wishlist and keep a personal preference profile that improves later results.~~ **Removed by amendment (2026-10-21):** Shelf Sense has no user profiles, wishlist, preferences, feedback or personalised ranking; F10 and the `PERSONAL` intent no longer apply. The profile tables remain until a separate, approved database cleanup.
 - See "Why am I seeing this?" for every result, with the actual review snippets and attributes used.
 
 ### 1.2 What it is not
@@ -338,7 +338,7 @@ Produce tables and charts into `docs/evaluation-results.md`. Report honest resul
 ## 14. Contents for `AGENTS.md` (create this at project root)
 
 ```
-# ShelfSense
+# Shelf Sense
 
 ## Purpose
 Academic project: a local, evidence-grounded conversational product discovery

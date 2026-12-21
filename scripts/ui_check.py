@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-Browser-level UI checks for the Self Search frontend (Stage 1), in headless Chrome.
+Browser-level UI checks for the Shelf Sense frontend (Stage 1), in headless Chrome.
 
 Drives Chrome over the DevTools protocol with packages already installed
 (``websockets``, ``requests``); no Playwright/Selenium. Run it against an API and
@@ -504,7 +504,7 @@ async def main_async(url: str, out: Path, chrome: str, query: str = "wireless") 
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Headless-Chrome UI checks for Self Search")
+    parser = argparse.ArgumentParser(description="Headless-Chrome UI checks for Shelf Sense")
     parser.add_argument("--url", default="http://127.0.0.1:8602")
     parser.add_argument("--query", default="wireless", help="hero search text (must return >= 2 cards)")
     parser.add_argument("--answer-wait", type=float, default=ANSWER_WAIT,

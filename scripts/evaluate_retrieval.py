@@ -33,7 +33,7 @@ def load_queries(path: Path) -> list[dict]:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Evaluate Self Search Retrieval Modes")
+    parser = argparse.ArgumentParser(description="Evaluate Shelf Sense Retrieval Modes")
     parser.add_argument(
         "--queries",
         type=str,

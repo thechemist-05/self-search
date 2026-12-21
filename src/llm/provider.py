@@ -1,5 +1,5 @@
 """
-LLM Provider interface and abstractions for Self Search (Phase 5).
+LLM Provider interface and abstractions for Shelf Sense (Phase 5).
 
 Provides a uniform interface for local open-weight language models (e.g. Ollama)
 and a mock provider for deterministic, offline testing.

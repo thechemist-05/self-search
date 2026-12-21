@@ -1,5 +1,5 @@
 """
-Report and status data structures for evidence validation in Self Search (Phase 6).
+Report and status data structures for evidence validation in Shelf Sense (Phase 6).
 """
 
 from __future__ import annotations
@@ -113,7 +113,7 @@ class SupportReport:
     def format_summary(self) -> str:
         """Render a readable text summary of the validation report."""
         lines = [
-            "=== Self Search Evidence Support Report ===",
+            "=== Shelf Sense Evidence Support Report ===",
             f"Query: '{self.query}'",
             f"Total Claims Evaluated: {self.total_claims}",
             f"Supported Claims:       {self.supported_claims} ({self.support_rate * 100:.1f}%)",

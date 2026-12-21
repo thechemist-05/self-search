@@ -1,1 +1,1 @@
-"""Self Search: Evidence-grounded conversational product discovery assistant."""
+"""Shelf Sense: Evidence-grounded conversational product discovery assistant."""

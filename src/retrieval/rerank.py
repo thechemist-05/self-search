@@ -1,5 +1,5 @@
 """
-Optional Cross-Encoder reranking for Self Search candidates (Phase 4).
+Optional Cross-Encoder reranking for Shelf Sense candidates (Phase 4).
 
 Reranks candidate products using a cross-encoder model
 (default: 'cross-encoder/ms-marco-MiniLM-L-6-v2').

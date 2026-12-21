@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Start the Self Search demo on the final catalogue: API (default port 8000) and UI (default 8502).
+  Start the Shelf Sense demo on the final catalogue: API (default port 8000) and UI (default 8502).
 
 .DESCRIPTION
   Default catalogue (2026-10-23): the expanded catalogue fashion-v4-20261023T014937Z, 86,588 products
@@ -74,6 +74,6 @@ finally {
     Pop-Location
 }
 
-Write-Host "Self Search demo"
+Write-Host "Shelf Sense demo"
 Write-Host "Catalogue: $Catalogue"
 Write-Host "API: http://127.0.0.1:$ApiPort/health    UI: http://127.0.0.1:$UiPort    logs: $logs"

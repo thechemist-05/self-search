@@ -1,5 +1,5 @@
 """
-Semantic retrieval for Self Search products using dense vector embeddings and FAISS.
+Semantic retrieval for Shelf Sense products using dense vector embeddings and FAISS.
 
 Embeds queries and retrieves nearest neighbor candidate products,
 hydrating candidates from SQLite and applying metadata filters.

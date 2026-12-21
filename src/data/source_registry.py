@@ -1,5 +1,5 @@
 """
-Data source registry for Self Search.
+Data source registry for Shelf Sense.
 
 Tracks the provenance of every dataset: name, URL, licence,
 download date, and processing notes.

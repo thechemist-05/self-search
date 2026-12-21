@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-CLI script to back up and migrate a Self Search database to the current schema.
+CLI script to back up and migrate a Shelf Sense database to the current schema.
 
 A consistent backup is always written next to the database before any
 migration step runs. Nothing is changed if the database is already current.
@@ -141,7 +141,7 @@ def migrate(db_path: Path, dry_run: bool = False, allow_experimental: bool = Fal
 
 def main() -> None:
     """Back up and migrate the configured database."""
-    parser = argparse.ArgumentParser(description="Back up and migrate the Self Search database")
+    parser = argparse.ArgumentParser(description="Back up and migrate the Shelf Sense database")
     parser.add_argument(
         "--db-path",
         type=str,

@@ -88,7 +88,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     shared = {u for u, n in users.items() if n >= SHARED_LIMIT}
 
     session = requests.Session()
-    session.headers["User-Agent"] = "SelfSearch-academic-prototype/1.0 (image link check)"
+    session.headers["User-Agent"] = "ShelfSense-academic-prototype/1.0 (image link check)"
     adapter = requests.adapters.HTTPAdapter(pool_connections=WORKERS, pool_maxsize=WORKERS)
     session.mount("https://", adapter)
     cache: dict[str, dict] = {}

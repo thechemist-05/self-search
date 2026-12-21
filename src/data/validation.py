@@ -1,5 +1,5 @@
 """
-Data validation rules for Self Search ingestion.
+Data validation rules for Shelf Sense ingestion.
 
 Validates individual product and review records before insertion,
 ensuring required fields are present and values are within acceptable ranges.

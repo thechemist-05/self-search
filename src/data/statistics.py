@@ -1,5 +1,5 @@
 """
-Data statistics and quality report generation for Self Search.
+Data statistics and quality report generation for Shelf Sense.
 
 Generates comprehensive statistics about the ingested data including
 counts, distributions, coverage, and quality metrics.
@@ -158,7 +158,7 @@ def format_report(stats: DataStatistics) -> str:
         Markdown string.
     """
     lines = [
-        "# Self Search Data Statistics Report",
+        "# Shelf Sense Data Statistics Report",
         "",
         "## Overview",
         "",

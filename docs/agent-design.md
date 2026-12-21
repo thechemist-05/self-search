@@ -1,8 +1,8 @@
-# Self Search Agent Architecture & Query Understanding (Phase 7)
+# Shelf Sense Agent Architecture & Query Understanding (Phase 7)
 
 ## 1. Overview
 
-Phase 7 introduces the conversational and reasoning layer of Self Search. The agent acts as the conversational orchestrator connecting user natural language intent with:
+Phase 7 introduces the conversational and reasoning layer of Shelf Sense. The agent acts as the conversational orchestrator connecting user natural language intent with:
 1. Structured constraint extraction (query understanding)
 2. Hybrid candidate retrieval (keyword + semantic + RRF)
 3. Evidence pack assembly (reviews + product specs)
@@ -52,7 +52,7 @@ User Message
 
 ## 2. Core Separation: Query Understanding vs. Factual Generation
 
-A foundational principle in Self Search is strict separation of concerns:
+A foundational principle in Shelf Sense is strict separation of concerns:
 - **`ParsedQuery` (src/agent/schemas.py)** represents *inferred user intent and search signals*.
   - Extracted constraints: `category`, `brand`, `min_price`, `max_price`, `min_rating`, `preferences`, `exclusions`.
   - Inferred preferences (e.g. `["noise-cancelling", "wireless"]`) and exclusions (e.g. `["no wired"]`) are **never treated as verified product attributes**.

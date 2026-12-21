@@ -1,1 +1,1 @@
-"""Self Search frontend (Streamlit application)."""
+"""Shelf Sense frontend (Streamlit application)."""

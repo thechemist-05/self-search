@@ -17,7 +17,7 @@ from typing import Any, Optional
 import streamlit as st
 
 from frontend import state
-from frontend.theme import category_accent, chip, chips
+from frontend.theme import chip, chips
 from frontend.view_models import (
     ESTIMATE_NOTE,
     PLACEHOLDER_DATA_URI,
@@ -151,7 +151,7 @@ def _cards(index: int, response: dict[str, Any], products: list[dict[str, Any]])
                 _card(index, card, recs.get(card["id"]), evidence, response.get("active_filters") or {})
 
 
-def _image(card: dict[str, Any], accent: str) -> None:
+def _image(card: dict[str, Any]) -> None:
     """The product's own image when remote images are on and it loads; else another validated
     photo of the same product (``image_alternates``); otherwise the neutral "Image unavailable"
     placeholder. Never another product's image."""
@@ -164,10 +164,9 @@ def _image(card: dict[str, Any], accent: str) -> None:
         if fetched is not None:
             data, mime = fetched
             src = f"data:{mime};base64,{base64.b64encode(data).decode()}"
-            st.markdown(media_html(img_html(src, image_alt(card, placeholder=False)), accent), unsafe_allow_html=True)
+            st.markdown(media_html(img_html(src, image_alt(card, placeholder=False))), unsafe_allow_html=True)
             return
-    st.markdown(media_html(img_html(PLACEHOLDER_DATA_URI, image_alt(card, placeholder=True)), accent),
-                unsafe_allow_html=True)
+    st.markdown(media_html(img_html(PLACEHOLDER_DATA_URI, image_alt(card, placeholder=True))), unsafe_allow_html=True)
 
 
 def _claim_line(c: ClaimView, compact: bool = False) -> str:
@@ -194,9 +193,8 @@ def _card(
     active_filters: dict[str, Any],
 ) -> None:
     pid, title = card["id"], strip_foreign_prices(card["title"])
-    accent = category_accent(card.get("category"))
     with st.container(border=True, key=f"card-{index}-{pid}"):
-        _image(card, accent)
+        _image(card)
         if card.get("recommended"):
             st.markdown('<span class="ss-badge">Top pick</span>', unsafe_allow_html=True)
         # Full name in the tooltip; the card shows two lines with an ellipsis.

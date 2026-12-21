@@ -20,7 +20,6 @@ from urllib.parse import urlparse
 
 UNVERIFIED_PREFIX = "[UNVERIFIED] "
 SUMMARY_LABEL = "AI summary"
-DISCLAIMER = "Academic research prototype · not affiliated with any retailer."
 
 # (icon, label, is_supported). Text labels are always shown: status is never colour-only.
 CLAIM_STATUS: dict[str, tuple[str, str, bool]] = {
@@ -353,9 +352,9 @@ def html_text(text: Any) -> str:
     return html.escape(str(text or ""), quote=True).replace("$", "&#36;")
 
 
-def media_html(img: str, accent: str) -> str:
-    """Wrap an <img> in the card's category-tinted frame (also marks the card's accent)."""
-    return f'<div class="ss-media ss-media-{accent} ss-acc-{accent}">{img}</div>'
+def media_html(img: str) -> str:
+    """Wrap an <img> in the card's square photo frame."""
+    return f'<div class="ss-media">{img}</div>'
 
 
 def img_html(src: str, alt: str) -> str:
@@ -541,8 +540,8 @@ def compare_rows(products: list[dict[str, Any]]) -> list[dict[str, str]]:
 # ---------------------------------------------------------------------------
 
 ERROR_MESSAGES = {
-    "unreachable": "Self Search is not reachable. Check that the backend is running, then try again.",
-    "timeout": ("The answer took too long, so the request was stopped. Self Search is running, but the AI "
+    "unreachable": "Shelf Sense is not reachable. Check that the backend is running, then try again.",
+    "timeout": ("The answer took too long, so the request was stopped. Shelf Sense is running, but the AI "
                 "model is slow on this computer. Please try again."),
     "auth": "The API rejected the request (invalid or missing API key). Check SHELFSENSE_API_KEY for the UI.",
     "not_found": "Not found.",

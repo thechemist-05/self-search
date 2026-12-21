@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-CLI script to run Self Search retrieval in any mode and display ranked results.
+CLI script to run Shelf Sense retrieval in any mode and display ranked results.
 
 Usage:
     python scripts/run_retrieval.py --query "waterproof backpack" --mode hybrid --limit 5
@@ -25,7 +25,7 @@ from src.retrieval.hybrid import HybridRetriever
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Self Search Multi-Mode Retrieval CLI")
+    parser = argparse.ArgumentParser(description="Shelf Sense Multi-Mode Retrieval CLI")
     parser.add_argument("--query", "-q", type=str, required=True, help="Search query string")
     parser.add_argument(
         "--mode",

@@ -1,6 +1,6 @@
 """Keep foreign-currency prices out of anything shown to a user (2026-10-23).
 
-Self Search shows prices only in INR. The model is given INR prices only, but it could
+Shelf Sense shows prices only in INR. The model is given INR prices only, but it could
 still write a dollar (or euro, pound) amount; ``redact_foreign_prices`` replaces any such
 amount in answer text with a neutral marker. It never converts or guesses a value.
 """

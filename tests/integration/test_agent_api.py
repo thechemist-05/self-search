@@ -1,5 +1,5 @@
 """
-Integration tests for Self Search Phase 7 FastAPI endpoints.
+Integration tests for Shelf Sense Phase 7 FastAPI endpoints.
 
 Tests /chat, /sessions/{id}, and /health endpoints using FastAPI TestClient
 with deterministic mocked agent components.

@@ -1,4 +1,4 @@
-"""Unit tests for Phase 6 Evidence Validation in Self Search."""
+"""Unit tests for Phase 6 Evidence Validation in Shelf Sense."""
 
 from __future__ import annotations
 

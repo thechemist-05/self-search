@@ -1,1 +1,1 @@
-"""Self Search test suite."""
+"""Shelf Sense test suite."""

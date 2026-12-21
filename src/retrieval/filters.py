@@ -1,5 +1,5 @@
 """
-Metadata filtering for product search candidates in Self Search.
+Metadata filtering for product search candidates in Shelf Sense.
 
 Supports filtering by price range, brand, category, and minimum rating.
 Provides both SQL WHERE clause generation (for database-level filtering)

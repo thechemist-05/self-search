@@ -1,1 +1,1 @@
-"""Integration tests for Self Search."""
+"""Integration tests for Shelf Sense."""

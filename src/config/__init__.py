@@ -1,4 +1,4 @@
-"""Configuration module for Self Search."""
+"""Configuration module for Shelf Sense."""
 
 from src.config.settings import Settings, get_settings
 from src.config.logging import setup_logging

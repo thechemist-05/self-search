@@ -1,6 +1,6 @@
-# Self Search LLM Layer Design (Phase 5)
+# Shelf Sense LLM Layer Design (Phase 5)
 
-This document specifies the design, provider abstraction, structured prompting, JSON schema enforcement, retry mechanics, and hallucination-free fallback strategy for the Self Search Local LLM Layer.
+This document specifies the design, provider abstraction, structured prompting, JSON schema enforcement, retry mechanics, and hallucination-free fallback strategy for the Shelf Sense Local LLM Layer.
 
 ---
 

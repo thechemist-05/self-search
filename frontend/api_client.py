@@ -1,4 +1,4 @@
-"""HTTP client for the Self Search API, used by the Streamlit server process (Phase 9).
+"""HTTP client for the Shelf Sense API, used by the Streamlit server process (Phase 9).
 
 The frontend depends only on the documented API contract, never on backend
 modules. Errors are normalised into ``ApiError`` with a ``kind`` the UI maps
@@ -36,7 +36,7 @@ class ApiError(Exception):
 
 
 class ShelfSenseClient:
-    """Thin wrapper over the Self Search REST API."""
+    """Thin wrapper over the Shelf Sense REST API."""
 
     def __init__(self, config: FrontendConfig, session: Optional[requests.Session] = None) -> None:
         self.config = config
@@ -52,7 +52,7 @@ class ShelfSenseClient:
         except requests.ReadTimeout as e:  # connected, but no answer in time: the API is busy, not down
             raise ApiError("timeout", f"No response within {self.config.timeout_s:.0f} s") from e
         except (requests.ConnectionError, requests.Timeout) as e:
-            raise ApiError("unreachable", f"Cannot reach the Self Search API at {self.config.api_url}") from e
+            raise ApiError("unreachable", f"Cannot reach the Shelf Sense API at {self.config.api_url}") from e
         if resp.status_code >= 400:
             try:
                 detail = resp.json().get("detail", resp.text)

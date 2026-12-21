@@ -1,8 +1,8 @@
-# Self Search Evidence Validation Architecture (Phase 6)
+# Shelf Sense Evidence Validation Architecture (Phase 6)
 
 ## 1. Overview and Purpose
 
-Self Search operates under a strict principle defined in `docs/master-spec.md`:
+Shelf Sense operates under a strict principle defined in `docs/master-spec.md`:
 > *The LLM is not the database, not the search engine, and not the source of truth. It is only the language layer. All facts come from retrieved data, and every factual claim shown to the user must be traceable to evidence.*
 
 The **Evidence Validation Layer** (`src/evidence/validator.py`, `src/evidence/numeric.py`, `src/evidence/report.py`) serves as an automated verification gate situated between the local LLM generation layer (Phase 5) and the conversational agent / user interface (Phases 7 & 9). Its mission is to scrutinize every factual claim made in `why_it_matches` and `watch_outs`, intercepting hallucinations, fabricated citations, cross-product confusion, and numeric drift before any unverified assertion reaches the user.
@@ -50,7 +50,7 @@ The **Evidence Validation Layer** (`src/evidence/validator.py`, `src/evidence/nu
 - **Uncited Claims:** If a factual claim provides no citation IDs and is not verified by structured database values, it is classified as `UNSUPPORTED_LOW_SIMILARITY`.
 
 ### 2.2 Typed Numeric Extraction and Recomputation
-Language models frequently suffer from numeric hallucinations (e.g. inventing lower prices, exaggerating star ratings, or inflating review counts). Self Search recomputes all numeric claims against the SQLite product record:
+Language models frequently suffer from numeric hallucinations (e.g. inventing lower prices, exaggerating star ratings, or inflating review counts). Shelf Sense recomputes all numeric claims against the SQLite product record:
 
 1. **Extraction Hygiene:** `NumericExtractor` uses targeted regular expressions with mandatory unit or contextual boundaries to distinguish typed metrics without capturing unrelated general numbers (e.g. "version 2", "top 3 products"):
    - **Prices:** Requires `$` or `dollars`/`USD` prefixes/suffixes (`$49.99`, `$1,299.00`, `30 USD`).

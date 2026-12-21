@@ -1,5 +1,5 @@
 # src/vector_store/vector_store.py
-"""FAISS vector store wrapper for Self Search.
+"""FAISS vector store wrapper for Shelf Sense.
 
 The store persists a FAISS index on disk (default location
 ``data/vector_store/faiss.index``) and keeps a mapping from vector IDs to

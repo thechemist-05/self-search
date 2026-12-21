@@ -7,7 +7,7 @@
 
 ## 1. What was built
 
-Phase 4 implements the complete hybrid retrieval and review evidence packaging pipeline for ShelfSense, fulfilling all requirements of Section 9 and Section 16 of `docs/master-spec.md`:
+Phase 4 implements the complete hybrid retrieval and review evidence packaging pipeline for Shelf Sense, fulfilling all requirements of Section 9 and Section 16 of `docs/master-spec.md`:
 
 1. **Semantic Retrieval (FAISS)**:
    - Dense vector candidate lookup over isolated product and review indexes (`products.index` and `reviews.index`).

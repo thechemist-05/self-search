@@ -1,12 +1,12 @@
-# Self Search RAG Design (Phase 4)
+# Shelf Sense RAG Design (Phase 4)
 
-This document specifies the retrieval architecture, search algorithms, metadata filtering, rank fusion, and evidence packaging implemented in Self Search Phase 4.
+This document specifies the retrieval architecture, search algorithms, metadata filtering, rank fusion, and evidence packaging implemented in Shelf Sense Phase 4.
 
 ---
 
 ## 1. Overview and Core Philosophy
 
-In Self Search, the Language Model (LLM) is **not** the search engine and **not** the source of factual product truth. All products and factual claims must originate from retrieved, verified database records and review snippets.
+In Shelf Sense, the Language Model (LLM) is **not** the search engine and **not** the source of factual product truth. All products and factual claims must originate from retrieved, verified database records and review snippets.
 
 Phase 4 implements a flexible, multi-stage retrieval pipeline with four selectable modes:
 1. **`keyword`**: BM25 retrieval over SQLite FTS5.

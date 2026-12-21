@@ -1,6 +1,6 @@
 # Frontend (Phase 9)
 
-Streamlit chat UI in `frontend/`. It talks to the Self Search API **only** through its JSON contract (see [api-documentation.md](api-documentation.md)) and never imports backend modules.
+Streamlit chat UI in `frontend/`. It talks to the Shelf Sense API **only** through its JSON contract (see [api-documentation.md](api-documentation.md)) and never imports backend modules.
 
 ## Running
 
@@ -26,7 +26,7 @@ Open http://127.0.0.1:8501.
 
 | File | Role |
 |---|---|
-| `frontend/app.py` | Page layout: compact header, the single search box, filter-chip row, ask-about bar, latest answer, earlier answers (toggle), compare button, footer disclaimer |
+| `frontend/app.py` | Page layout: sticky header (brand, light/dark toggle, New search), the single search box, filter-chip row, ask-about bar, latest answer, earlier answers (toggle), compare button |
 | `frontend/state.py` | Session state and **every** API action. Widgets queue a request (`queue`); `run_pending` sends it under one spinner. The optional AI summary runs in a background thread (`request_summary` / `poll_summary`). Rendering never calls write endpoints |
 | `frontend/components/turn.py` | One answer: compact notices, AI summary, card grid, "Reviews and details", compare table |
 | `frontend/view_models.py` | Pure display rules (unit-tested): claim status labels, banners, image decisions, labels, merging |
@@ -35,15 +35,17 @@ Open http://127.0.0.1:8501.
 
 ## Layout and theme (redesign)
 
-- **Theme (Stage 1 visual design):** defined once in `frontend/theme.py` (`PALETTE`, `CSS`) and mirrored in `.streamlit/config.toml`; the UI targets `streamlit==1.66.0` (pinned, because the CSS hooks into its `data-testid` and `st-key-*` classes).
-  - **Colours (editorial redesign, 2026-10-22):** charcoal ink `#1B1F2B` on ivory `#F8F5EF`, with `#F1ECE3` image wells and hairline `#E4DDD2` card outlines. Restrained cobalt `#2346D1` is used for links, focus and the selected state; the primary button is ink. Coral (destructive and "not supported"), mustard (warnings), mint ("supported") and lavender are muted. Each accent has a *deep* shade for text and a *tint* for fills.
-  - **Fonts:** Streamlit's bundled Source Serif 4 (display), Source Sans 3 (body) and Source Code Pro (labels and evidence IDs). No font downloads or remote font services.
-  - **Buttons:** primary (filled ink), secondary (outline), quiet (Cancel, New search), pills (examples, filter chips, broaden options). Disabled buttons are dashed and muted; while a request runs, buttons dim and show a wait cursor.
-  - **No decorative background or ambient animation** (removed in the redesign). The only motion is the loading placeholder pulse, which stops under `prefers-reduced-motion: reduce` along with card and button transitions.
-  - **Contrast:** every text pair is ≥ 4.5:1 and every UI-border pair ≥ 3:1 (`TestThemeAccessibility`). Streamlit's default caption fade (`opacity: .6`) and its light avatar discs are overridden because they fell below 4.5:1 in the browser check.
+- **Theme ("Emerald brass", 2026-12-21):** defined once in `frontend/theme.py` (`PALETTE`, `PALETTE_DARK`, `css(mode)`); the light palette is mirrored in `.streamlit/config.toml` for Streamlit's own widgets. The UI targets `streamlit==1.66.0` (pinned, because the CSS hooks into its `data-testid` and `st-key-*` classes; 1.66 renders text inputs as `stTextInputRootElement`, not BaseWeb).
+  - **Colours:** every colour is a CSS variable (`--ss-bg`, `--ss-surface`, `--ss-accent`, …) emitted for the chosen mode, so one stylesheet serves both. Light: ivory `#F8F7F2` canvas, white surfaces, ink `#141A17`. Dark: green-black `#0E1311` canvas, `#151C19` surfaces, `#ECF1EE` text. Emerald (`#0F6B54` light, `#4FC59C` dark) marks actions, links, focus and selection; brass marks the top pick and the hero label. `ok`, `warn` and `bad` (each a text colour plus a tint) mark verified claims, caution and problems. Product photos sit on a fixed light well in both modes, because the source images have white backgrounds.
+  - **Light and dark mode:** the page opens light. The header toggle (**Dark** / **Light**) switches mode for the rest of the session (`st.session_state["theme"]`); colours cross-fade.
+  - **Fonts:** Geist (interface and headings) and Geist Mono (counts and review IDs), SIL OFL 1.1, stored in `frontend/static/fonts` with their licence and served by Streamlit's static file server (`server.enableStaticServing`, `[[theme.fontFaces]]`). Nothing is fetched from the web.
+  - **Buttons:** primary (filled emerald), secondary (outlined surface), quiet (theme toggle, New search, Cancel), pills (examples, filter chips, broaden options). Disabled buttons are dashed and muted; while a request runs, buttons dim and show a wait cursor.
+  - **Motion:** one easing curve. The hero and each new card grid rise in once (cards staggered by column); cards lift on hover and their photo zooms slightly; buttons press in; the theme toggle icon turns; expanders, alerts and the AI summary fade in; loading cards shimmer. The hero has a soft emerald and brass glow behind its right side (inside the hero, never over the page). `prefers-reduced-motion: reduce` turns off every animation, transition and movement.
+  - **Keyboard:** `/` anywhere outside a text field puts the cursor in the search box (shown as a keycap inside the field).
+  - **Contrast:** every text pair is ≥ 4.5:1 and every UI-border pair ≥ 3:1 in both modes (`TestThemeAccessibility`). Streamlit's default caption fade (`opacity: .6`) and blockquote fade are overridden because they fell below 4.5:1.
 - **Editorial layout (2026-10-22): no sidebar.** The page uses the full width:
-  1. A compact **Self Search** header. Once a search exists, a **New search** button on the right clears the conversation.
-  2. **Before the first search only:** a short hero ("Find exactly what you have in mind.") with one sentence explaining that results come from real reviews.
+  1. A sticky, translucent **Shelf Sense** header: the brand mark and name, the **Dark**/**Light** toggle and, once a search exists, **New search**, which clears the conversation.
+  2. **Before the first search only:** a centred poster hero: "Find the look / you have / in mind" in Anton (a condensed display face, SIL OFL 1.1, bundled like Geist) on three staggered lines with the last in emerald, a one-sentence subhead naming sarees, jhumkas and heels, and the search box and examples centred below. Decorative objects float around it (`frontend/components/hero.py`): fabric swatch cards fanned out of a slot, a cursor, an "Under ₹3,000" filter chip, an "exact matches" toggle, and search-lens, R1-citation and verified tiles. They are drawn in HTML/CSS/inline SVG, `aria-hidden`, and never show a product, price, rating or review. Each floats on its own loop and drifts with the pointer; both stop under reduced motion, and phones hide the objects.
   3. **One search box** with a Search button. It is used for searches and follow-up questions; there is no second chat input. Six example queries show before the first search.
   4. **While a request runs**, feedback for that request only:
      - a search shows "Finding matching products…" and placeholder cards (it takes a few seconds; no model call);
@@ -59,10 +61,9 @@ Open http://127.0.0.1:8501.
      - **When it is ready**, the page redraws once with the "AI summary", "Top pick" badges and the claims, with the cards in the same order.
      - **If it fails**, a short warning and **Try again** appear and the results are untouched.
      - **No duplicate requests:** a running summary is never resubmitted (reruns, double clicks), and the API also caches a finished summary per result set. A summary for results no longer on screen is discarded.
-  9. **One small footer disclaimer.**
 - **Notices that prevent misreading stay visible**, in short form:
   - "Quick answer: the AI model did not answer in time, so this summary is built directly from the reviews shown."
-  - "Only 1 of 3 claims are backed by the cited reviews (…). Unbacked claims are marked ⚠️."
+  - "Only 1 of 3 claims are backed by the cited reviews (…). Unbacked claims are marked Not verified."
   - "Not enough evidence for a reliable recommendation."
   - "Not applied: <requirement>. <reason>"
 - **Cards, in priority order:**
@@ -143,7 +144,7 @@ Open http://127.0.0.1:8501.
 
 - Native Streamlit widgets only (keyboard-operable). Every button has a text label; icons are always paired with words.
 - Validation status always has a text label and an icon, never colour alone.
-- Focus: a 3 px cobalt-deep outline on every focusable control (`:focus-visible`), on the visible label of checkboxes and toggles, and an inset ring on keyboard-focusable scroll regions (main pane, tables).
+- Focus: a 3 px emerald outline on every focusable control (`:focus-visible`), on the visible label of checkboxes and toggles, and an inset ring on keyboard-focusable scroll regions (main pane, tables).
 - Images carry descriptive `alt` text, and headings run title → card.
 - Cards sit in a wrapping grid (17 rem basis) that becomes one column on narrow screens; button rows inside cards wrap instead of clipping; wide tables scroll horizontally inside their box.
 
@@ -153,7 +154,7 @@ Open http://127.0.0.1:8501.
 
 - `tests/unit/test_frontend_view_models.py`: display rules, image decisions, escaping, merging, API client errors and image fetching.
 - `tests/integration/test_frontend_app.py`: the real app script under `streamlit.testing.v1.AppTest` with a recording fake client. Covers cards, statuses, banners, states, images, compare, ask-about, filter chips, price-status labels, the absence of profile controls, labels, alt text, and the API key never being rendered.
-- `tests/unit/test_frontend_view_models.py::TestThemeAccessibility`: palette and config match, contrast pairs, decorative-layer safety (opacity, pointer events, stacking), reduced motion, local fonts only, focus outlines kept.
+- `tests/unit/test_frontend_view_models.py::TestThemeAccessibility`: both palettes define the same colours and meet the contrast pairs, the light palette matches the config, `css(mode)` emits that mode's variables, bundled local fonts only, reduced motion, no page-wide decorative layer, no gradient text, focus outlines kept.
 - `scripts/ui_check.py`: browser-level checks in headless Chrome over the DevTools protocol, using packages already installed (`websockets`, `requests`). Run it against an API and UI that are already running (it only reads):
 
   ```bash

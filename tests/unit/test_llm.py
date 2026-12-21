@@ -1,5 +1,5 @@
 """
-Unit tests for the Self Search Phase 5 Local LLM Layer.
+Unit tests for the Shelf Sense Phase 5 Local LLM Layer.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 """
-SQLite FTS5 keyword retrieval for Self Search (BM25).
+SQLite FTS5 keyword retrieval for Shelf Sense (BM25).
 
 Provides full-text keyword search over the products_fts virtual table,
 with query sanitization, BM25 scoring, and optional metadata filtering.

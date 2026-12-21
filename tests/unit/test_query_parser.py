@@ -1,5 +1,5 @@
 """
-Unit tests for Self Search Phase 7 Query Parser.
+Unit tests for Shelf Sense Phase 7 Query Parser.
 
 Tests both the primary LLM-based query parsing and the deterministic rule-based
 fallback parser, including constraint extraction, intent classification,

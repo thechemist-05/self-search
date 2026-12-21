@@ -7,7 +7,7 @@
 
 ## 1. What Was Built
 
-Phase 6 implements the complete **Evidence Validation Layer** for ShelfSense, fulfilling all requirements of Section 3 (F7), Section 10, and Section 16 of `docs/master-spec.md`:
+Phase 6 implements the complete **Evidence Validation Layer** for Shelf Sense, fulfilling all requirements of Section 3 (F7), Section 10, and Section 16 of `docs/master-spec.md`:
 
 1. **Citation Integrity Verification (`src/evidence/validator.py`)**:
    - Validates that every citation ID cited in an answer exists in the supplied `EvidencePack` (`FABRICATED_CITATION` detection).

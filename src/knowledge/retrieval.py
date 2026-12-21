@@ -1,4 +1,4 @@
-"""Retrieval utilities for Self Search.
+"""Retrieval utilities for Shelf Sense.
 
 The high‑level ``search`` function:
 

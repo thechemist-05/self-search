@@ -1,5 +1,5 @@
 """
-Integration test for the real local Ollama model in Self Search (Phase 5).
+Integration test for the real local Ollama model in Shelf Sense (Phase 5).
 
 Automatically skipped if the local Ollama daemon is not running on localhost:11434.
 """

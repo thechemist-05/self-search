@@ -1,4 +1,4 @@
-# Streamlit settings for the Self Search UI.
+# Streamlit settings for the Shelf Sense UI.
 
 [server]
 # Loopback only for local development. The Docker setup overrides this inside the
@@ -6,44 +6,62 @@
 address = "127.0.0.1"
 port = 8501
 headless = true
+# Serves frontend/static (the bundled Geist font files) at app/static/; nothing is fetched from the web.
+enableStaticServing = true
 
 [browser]
-# No usage telemetry: Self Search must not send data off the machine.
+# No usage telemetry: Shelf Sense must not send data off the machine.
 gatherUsageStats = false
 
 [client]
 showErrorDetails = false
 toolbarMode = "minimal"
 
-# Visual identity (editorial redesign, 2026-10-22). Colours must match frontend/theme.py PALETTE
-# (contrast-checked by tests). Fonts are Streamlit's bundled, locally served
-# Source Sans 3 / Source Serif 4 / Source Code Pro; nothing is downloaded.
+# Visual identity: "Emerald brass" (redesign, 2026-12-21). Colours mirror frontend/theme.py PALETTE
+# (light mode; dark mode is applied by the app's CSS) and are contrast-checked by tests.
+# Fonts: Geist, Geist Mono and Anton (hero headline), all SIL OFL 1.1, stored in frontend/static/fonts and served locally.
 [theme]
 base = "light"
-primaryColor = "#2346D1"             # cobalt: actions, focus, checkboxes, tabs
-backgroundColor = "#F8F5EF"          # ivory canvas
-secondaryBackgroundColor = "#FFFFFF" # paper: inputs and widget surfaces
-textColor = "#1B1F2B"                # ink
-linkColor = "#1A35A3"
-borderColor = "#867E72"              # control boundaries (>= 3:1 on paper/cream)
+primaryColor = "#0F6B54"             # emerald: actions, focus, checkboxes
+backgroundColor = "#F8F7F2"          # ivory canvas
+secondaryBackgroundColor = "#FFFFFF" # surface: inputs and widget surfaces
+textColor = "#141A17"
+linkColor = "#0D5E4A"
+borderColor = "#7D8882"              # control boundaries (>= 3:1 on surface/canvas)
 showWidgetBorder = true
-font = "sans-serif"
-headingFont = "serif"
-codeFont = "monospace"
-baseRadius = "0.5rem"
-buttonRadius = "0.5rem"
+font = "Geist, sans-serif"
+headingFont = "Geist, sans-serif"
+codeFont = "'Geist Mono', monospace"
+baseRadius = "10px"
+buttonRadius = "10px"
 headingFontSizes = ["2.75rem", "2rem", "1.5rem", "1.125rem", "1rem", "0.875rem"]
-headingFontWeights = [500, 500, 500, 600, 600, 600]
+headingFontWeights = [600, 600, 600, 600, 600, 600]
 # Alert colours follow the same jobs as the palette.
-yellowBackgroundColor = "#FBF0D6"    # mustard tint: caution / offline / fallback
-yellowTextColor = "#6B4B00"
-orangeBackgroundColor = "#FBF0D6"
-orangeTextColor = "#6B4B00"
-redBackgroundColor = "#FCE9E5"       # coral tint: failed validation / errors
-redTextColor = "#AE3426"
-blueBackgroundColor = "#E9EDFB"      # cobalt tint: information / clarification
-blueTextColor = "#1A35A3"
-greenBackgroundColor = "#E2F4EC"     # mint tint: success / verified
-greenTextColor = "#0E6544"
-violetBackgroundColor = "#EFEBFB"    # lavender tint: personal
-violetTextColor = "#5A3DB5"
+yellowBackgroundColor = "#FBF0D3"    # caution / offline / fallback
+yellowTextColor = "#7A5300"
+orangeBackgroundColor = "#FBF0D3"
+orangeTextColor = "#7A5300"
+redBackgroundColor = "#FBE7E4"       # failed validation / errors
+redTextColor = "#A8322A"
+blueBackgroundColor = "#E1F0E9"      # information / clarification (accent tint)
+blueTextColor = "#0D5E4A"
+greenBackgroundColor = "#E1F2E8"     # success / verified
+greenTextColor = "#11663F"
+
+[[theme.fontFaces]]
+family = "Geist"
+url = "app/static/fonts/Geist-Variable.woff2"
+weight = "100 900"
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Anton"
+url = "app/static/fonts/Anton-Regular.woff2"
+weight = 400
+style = "normal"
+
+[[theme.fontFaces]]
+family = "Geist Mono"
+url = "app/static/fonts/GeistMono-Variable.woff2"
+weight = "100 900"
+style = "normal"

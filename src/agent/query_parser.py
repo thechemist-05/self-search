@@ -1,5 +1,5 @@
 """
-Query parser for Self Search (Phase 7).
+Query parser for Shelf Sense (Phase 7).
 
 Extracts structured ``ParsedQuery`` from raw user messages using:
 1. Rule-based parser — deterministic regex/keyword extraction. In the default

@@ -1,6 +1,6 @@
 # Data Sources
 
-All datasets used by Self Search are documented here with source, licence, and processing notes.
+All datasets used by Shelf Sense are documented here with source, licence, and processing notes.
 
 | Name | URL | Licence | Downloaded | Rows | Notes |
 |------|-----|---------|------------|------|-------|
@@ -151,7 +151,7 @@ The adapter drops the source `images` field, so `products.image_url` is empty in
 
 ## Prices in INR: documented exchange rate (2026-10-23)
 
-Every price Self Search shows or filters is in rupees. The source prices are amazon.com prices in USD (the Amazon Reviews 2023 crawl), so they are converted. Conversion uses **only** the rate in `config/exchange_rates.toml` (version `fx-ecb-20230929-v1`):
+Every price Shelf Sense shows or filters is in rupees. The source prices are amazon.com prices in USD (the Amazon Reviews 2023 crawl), so they are converted. Conversion uses **only** the rate in `config/exchange_rates.toml` (version `fx-ecb-20230929-v1`):
 
 | | |
 |---|---|

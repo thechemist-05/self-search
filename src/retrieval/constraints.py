@@ -649,7 +649,7 @@ def mentions_term(product: dict[str, Any], term: str) -> Optional[str]:
 def detect_price_currency(text: str) -> Optional[str]:
     """ISO code of the currency named in the message, or None if none is stated.
 
-    Returns the first currency mentioned. Nothing is converted: Self Search has
+    Returns the first currency mentioned. Nothing is converted: Shelf Sense has
     no exchange-rate data.
     """
     best: Optional[tuple[int, str]] = None

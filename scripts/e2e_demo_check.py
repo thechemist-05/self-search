@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""End-to-end check of a running Self Search API against its real catalogue and local model.
+"""End-to-end check of a running Shelf Sense API against its real catalogue and local model.
 
 Usage (API started by scripts/run_demo.ps1, or any API on the final catalogue):
     python scripts/e2e_demo_check.py --api http://127.0.0.1:8000 \

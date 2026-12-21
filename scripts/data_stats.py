@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-CLI script to generate a data statistics report from the Self Search database.
+CLI script to generate a data statistics report from the Shelf Sense database.
 
 Usage:
     python scripts/data_stats.py [--db-path data/processed/shelfsense.db]
@@ -23,7 +23,7 @@ from src.db.connection import get_connection
 
 def main() -> None:
     """Generate and display data statistics."""
-    parser = argparse.ArgumentParser(description="Generate Self Search data statistics")
+    parser = argparse.ArgumentParser(description="Generate Shelf Sense data statistics")
     parser.add_argument(
         "--db-path",
         type=str,

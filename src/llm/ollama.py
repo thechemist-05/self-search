@@ -1,5 +1,5 @@
 """
-Ollama inference provider for local LLM generation in Self Search.
+Ollama inference provider for local LLM generation in Shelf Sense.
 
 Communicates with the local Ollama HTTP API (e.g. http://localhost:11434).
 """

@@ -1,5 +1,5 @@
 """
-Agent module for Self Search (Phase 7).
+Agent module for Shelf Sense (Phase 7).
 
 Provides query understanding, intent routing, session state tracking,
 and conversational orchestration with evidence validation.

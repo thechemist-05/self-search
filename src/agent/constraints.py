@@ -8,7 +8,7 @@ be enforced honestly:
 - ``category`` is applied only when it names an existing catalogue category
   exactly; otherwise it becomes a product-type constraint (stored categories
   are too coarse: "shoes" is not "Sports_and_Outdoors").
-- Budgets are in INR (2026-10-23), like every price Self Search shows. A bound is applied
+- Budgets are in INR (2026-10-23), like every price Shelf Sense shows. A bound is applied
   to each product's normalised INR price: an INR source price, or a source price converted
   with a documented rate (src/pricing/fx.py). A budget given without a currency is INR; a
   budget stated in another currency is **not converted** and triggers a clarification.
@@ -320,7 +320,7 @@ class ConstraintResolver:
                 label=_price_label(filters.min_price, filters.max_price, cur) + note,
             ))
         elif res.price_blocked:
-            reason = (f"Your budget is in {res.stated_currency}, but Self Search shows every price in Indian "
+            reason = (f"Your budget is in {res.stated_currency}, but Shelf Sense shows every price in Indian "
                       "rupees (₹), so budgets are in ₹ too. A budget in another currency is not converted.")
             items.append(ConstraintItem(
                 kind="price", status="not_applied", reason=reason, checked_fields=["price", "currency"],
@@ -370,7 +370,7 @@ class ConstraintResolver:
             if n else "No product in the catalogue matches the rest of your request either."
         )
         return (
-            f"Self Search shows every price in Indian rupees (₹), so I can't apply a budget in "
+            f"Shelf Sense shows every price in Indian rupees (₹), so I can't apply a budget in "
             f"{res.stated_currency or 'another currency'}, and I won't convert it. {others} Please tell me "
             "your budget in ₹ (for example “… under ₹3,000”)."
         )

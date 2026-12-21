@@ -1,5 +1,5 @@
 """
-Deduplication utilities for Self Search ingestion.
+Deduplication utilities for Shelf Sense ingestion.
 
 Detects and removes duplicate products and reviews based on
 external IDs and content hashing.

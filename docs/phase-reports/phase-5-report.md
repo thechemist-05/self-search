@@ -7,7 +7,7 @@
 
 ## 1. What Was Built
 
-Phase 5 implements the complete local language generation layer for ShelfSense, fulfilling all requirements of Section 10 and Section 16 of `docs/master-spec.md`:
+Phase 5 implements the complete local language generation layer for Shelf Sense, fulfilling all requirements of Section 10 and Section 16 of `docs/master-spec.md`:
 
 1. **`LLMProvider` Interface & Implementations**:
    - `LLMProvider` abstract base class defining `generate()` and `is_available()`.

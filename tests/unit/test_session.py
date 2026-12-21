@@ -1,5 +1,5 @@
 """
-Unit tests for Self Search Phase 7 Session State Management.
+Unit tests for Shelf Sense Phase 7 Session State Management.
 
 Tests session creation, turn recording with sliding window, shown products tracking,
 filter accumulation/merging across refinements, and SessionManager operations.

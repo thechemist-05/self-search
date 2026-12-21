@@ -1,5 +1,5 @@
 """
-Unit tests for Self Search Phase 7 Agent Controller.
+Unit tests for Shelf Sense Phase 7 Agent Controller.
 
 Tests the full orchestrator coordinating session state, query parsing,
 intent routing, evidence validation, and conversation history recording.

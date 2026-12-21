@@ -1,8 +1,8 @@
-# Self Search
+# Shelf Sense
 
 > *Tell it what you want. It shows you the products, and proves why.*
 
-Self Search is a conversational product discovery assistant. You describe what you want in plain language, for example "red silk saree under ₹3,000", "bridal jhumkas under ₹1,500" or "men's leather belt". It returns real products from its catalogue that meet every stated requirement. On request it summarises what customers say about them, and every statement it makes points back to the review or database field it came from.
+Shelf Sense is a conversational product discovery assistant. You describe what you want in plain language, for example "red silk saree under ₹3,000", "bridal jhumkas under ₹1,500" or "men's leather belt". It returns real products from its catalogue that meet every stated requirement. On request it summarises what customers say about them, and every statement it makes points back to the review or database field it came from.
 
 It is an academic research prototype built with **LLM + RAG + GenAI**. It runs entirely on one machine, with no paid APIs or cloud services, and it is not affiliated with any retailer.
 
@@ -45,7 +45,7 @@ Shopping search breaks down in three ways that cost sales and trust:
 | **Reviews are too many to read** | A product's value lives in its reviews, but nobody reads hundreds of them before deciding. |
 
 ### The proposition
-Self Search combines strict, explainable product matching with a local language model that may only say what the evidence supports:
+Shelf Sense combines strict, explainable product matching with a local language model that may only say what the evidence supports:
 - **Precise results:** a product is shown only if its listing *states* the requested type, colour, material, occasion, brand, rating and budget. Products whose listing leaves a requirement unstated are left out, and the page says how many.
 - **Answers you can audit:**
   - every AI claim cites review IDs;
@@ -236,7 +236,7 @@ Base URL `http://127.0.0.1:8000`; the API binds to localhost only. An optional A
 Earlier catalogues (v3, 50,000 products; v2, 20,000) are kept unchanged and can still be served.
 
 ### Prices: rupees only
-The source prices are 2023 amazon.com prices in US dollars. Self Search shows **every price in ₹**:
+The source prices are 2023 amazon.com prices in US dollars. Shelf Sense shows **every price in ₹**:
 
 | Price status | Products | Shown as |
 |---|---:|---|
@@ -301,7 +301,7 @@ The project was built in gated phases (`docs/master-spec.md`). Each phase began 
 2. **Product-first search:** cards appear in seconds without a model call. The AI summary became optional and runs in the background.
 3. **INR-only pricing:** documented conversion, labelled estimates, and redaction of foreign amounts.
 4. **Validated product images** with fallbacks.
-5. **Rebrand** from the working name "ShelfSense" to **Self Search**. Internal module names and environment variables (`SHELFSENSE_*`) are unchanged.
+5. **Rebrand** to **Shelf Sense**, used as the product name in the UI, API, prompts and docs. Internal module names and environment variables (`SHELFSENSE_*`) match it.
 
 ---
 
@@ -315,7 +315,7 @@ The project was built in gated phases (`docs/master-spec.md`). Each phase began 
 
 **Strict-matching precision** (share of returned products that truly meet every requirement; v4 catalogue):
 
-| Query set | Relaxed baseline | Strict (Self Search) |
+| Query set | Relaxed baseline | Strict (Shelf Sense) |
 |---|---:|---:|
 | Development set (20 queries) | 62.5% | **100%** |
 | Held-out set (12 queries) | 80.0% | **98.3%** |

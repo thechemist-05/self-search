@@ -1,1 +1,1 @@
-"""Unit tests for Self Search."""
+"""Unit tests for Shelf Sense."""

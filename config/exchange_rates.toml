@@ -1,6 +1,6 @@
 # Exchange rates used to show source prices in Indian rupees (added 2026-10-23).
 #
-# Self Search shows every product price in INR. A source price in another currency is
+# Shelf Sense shows every product price in INR. A source price in another currency is
 # converted ONLY with a rate listed here, from an official published source, for a stated
 # date. A currency without an entry here is never converted: the product shows
 # "Price unavailable". Nothing is guessed, and no symbol is ever swapped.

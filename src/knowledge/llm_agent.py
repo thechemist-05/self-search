@@ -1,4 +1,4 @@
-"""LLM agent wrapper for Self Search.
+"""LLM agent wrapper for Shelf Sense.
 
 The function ``answer_query`` takes a user query, retrieves the most relevant
 product/review evidence via :func:`src.knowledge.retrieval.search`, formats a
@@ -75,7 +75,7 @@ def answer_query(query: str, top_k: int = 5) -> str:
     evidence = search(query, top_k=top_k)
     evidence_block = _format_evidence(evidence)
     prompt = (
-        "You are ShelfSense, an evidence‑grounded product discovery assistant. "
+        "You are Shelf Sense, an evidence‑grounded product discovery assistant. "
         "Answer the user's question using ONLY the evidence provided below. "
         "If the evidence does not contain enough information, reply that you do not have sufficient data.\n\n"
         f"Evidence:\n{evidence_block}\n\nUser question: {query}\n\nAnswer:"

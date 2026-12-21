@@ -1,1 +1,1 @@
-"""Streamlit rendering components for the Self Search UI (Phase 9)."""
+"""Streamlit rendering components for the Shelf Sense UI (Phase 9)."""

@@ -1,5 +1,5 @@
 """
-Integration tests for the Phase 6 Evidence Validation Pipeline in Self Search.
+Integration tests for the Phase 6 Evidence Validation Pipeline in Shelf Sense.
 
 Tests end-to-end integration across:
 - SQLite product and review storage

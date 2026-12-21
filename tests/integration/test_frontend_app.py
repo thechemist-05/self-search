@@ -269,9 +269,10 @@ class TestSelectionAndFilters:
         at = _say(_app(FakeClient()), "backpack")
         at.button(key="ask-1-3").click().run()
         assert at.session_state["focus_request"] == at.session_state["focus_done"] == 1
-        assert any("hero-query" in h.proto.body and "focus(" in h.proto.body for h in at.get("html"))
+        # The one-off focus script carries its request number (the "/" shortcut script does not).
+        assert any("data-request" in h.proto.body and "focus(" in h.proto.body for h in at.get("html"))
         at.run()  # an unrelated rerun must not jump the page again
-        assert not any("hero-query" in h.proto.body for h in at.get("html"))
+        assert not any("data-request" in h.proto.body for h in at.get("html"))
         at.button(key="ask-1-1").click().run()
         assert at.session_state["focus_done"] == 2
 
@@ -308,7 +309,7 @@ class TestAccessibilityAndSecrets:
     def test_disclaimer_and_review_text_escaped(self) -> None:
         at = _say(_app(FakeClient()), "backpack")
         text = _text(at)
-        assert text.count("not affiliated with any retailer") == 1  # one small footer disclaimer
+        assert "not affiliated with any retailer" not in text and "research prototype" not in text  # no footer (2026-12-21)
         # A dollar amount in AI text is never shown (the API removes it; the page guards too).
         assert "costs [amount removed: prices are shown in ₹]" in text and "&#36;1" not in text and "costs $1" not in text
 
@@ -331,12 +332,12 @@ CURRENCY_CLARIFY = {
     **{k: v for k, v in SEARCH.items()},
     "answer": None, "support_report": None, "products": [], "result_product_ids": [], "evidence": [],
     "generation": None,
-    "clarification_question": "Self Search shows every price in Indian rupees (₹), so I can't apply a budget in "
+    "clarification_question": "Shelf Sense shows every price in Indian rupees (₹), so I can't apply a budget in "
                               "USD, and I won't convert it. Please tell me your budget in ₹.",
     "constraints": {"items": [
         {"kind": "product_type", "label": "Product type: footwear", "status": "applied", "value": ["footwear"]},
         {"kind": "price", "label": "Budget not in rupees", "status": "not_applied",
-         "reason": "Your budget is in USD, but Self Search shows every price in Indian rupees (₹).",
+         "reason": "Your budget is in USD, but Shelf Sense shows every price in Indian rupees (₹).",
          "value": {"min": None, "max": 60.0, "currency": "USD"}},
     ], "matching_products": 1, "catalog_currencies": ["INR"]},
 }
@@ -347,9 +348,9 @@ class TestRedesign:
         client = FakeClient()
         at = _app(client)
         text = _text(at)
-        assert "Find the saree, jhumkas or heels you have in mind" in text  # one-sentence hero, before the first search
-        for gone in ("evidence first", "validation status", "meet every applied requirement", "research prototype ·"):
-            assert gone not in text.replace("Academic research prototype ·", "")
+        assert '<span class="ss-l1">Find the look</span><span class="ss-l2">you have</span><span class="ss-l3">in mind</span>' in text  # one-sentence hero, before the first search
+        for gone in ("evidence first", "validation status", "meet every applied requirement", "research prototype"):
+            assert gone not in text
         assert '<style>' in str([m.value for m in at.markdown])
         # Form values are committed together with the submit click (as in a browser).
         at.text_input(key="hero-query").input("shoes under $100")
@@ -606,7 +607,7 @@ class TestEditorialLayout:
         at = _say(_app(FakeClient()), "backpack")
         at.button(key="new-search").click().run()
         assert at.session_state["messages"] == [] and at.session_state["session_id"] is None
-        assert "Find the saree, jhumkas or heels you have in mind" in _text(at)
+        assert '<span class="ss-l1">Find the look</span><span class="ss-l2">you have</span><span class="ss-l3">in mind</span>' in _text(at)
         assert not [b for b in at.button if b.key == "new-search"]  # only shown once there is something to reset
 
     def test_zero_matches_offer_separate_broader_searches(self) -> None:
@@ -805,26 +806,37 @@ class TestOptionalSummary:
 
 
 class TestBranding:
-    """2026-10-22: the application is called "Self Search" wherever a user can see it."""
+    """2026-10-22: the application is called "Shelf Sense" wherever a user can see it."""
 
     def test_header_and_page_use_the_new_name(self) -> None:
         at = _say(_app(FakeClient()), "backpack")
         text = _text(at)
-        assert '<div class="ss-brand">Self <span>Search</span></div>' in text
-        assert "ShelfSense" not in text and "Shelf<span>" not in text
-        assert "Academic research prototype" in text  # the disclaimer is kept
+        assert '<span class="ss-brand-word">Shelf <span>Sense</span></span>' in text
+        assert "Self Search" not in text and "Self <span>" not in text
+        assert "Academic research prototype" not in text  # the disclaimer was removed (2026-12-21)
+
+    def test_theme_toggle_switches_to_dark_and_back(self) -> None:
+        at = _app(FakeClient())
+        assert at.session_state["theme"] == "light"  # opens light
+        assert "--ss-bg: #F8F7F2;" in str([m.value for m in at.markdown])
+        at.button(key="theme-toggle").click().run()
+        assert at.session_state["theme"] == "dark"
+        assert "--ss-bg: #0E1311;" in str([m.value for m in at.markdown])
+        assert [b.label for b in at.button if b.key == "theme-toggle"] == ["Light"]
+        at.button(key="theme-toggle").click().run()
+        assert at.session_state["theme"] == "light"
 
     def test_unreachable_message_and_greeting_use_the_new_name(self) -> None:
         from frontend.view_models import error_message
         from src.agent.intent_router import SMALLTALK_RESPONSES
         from src.api.app import app as api
 
-        assert "Self Search is not reachable" in error_message("unreachable")
-        assert "Self Search is running" in error_message("timeout")
-        assert "I'm Self Search" in SMALLTALK_RESPONSES["greeting"]
-        assert api.title == "Self Search API"
+        assert "Shelf Sense is not reachable" in error_message("unreachable")
+        assert "Shelf Sense is running" in error_message("timeout")
+        assert "I'm Shelf Sense" in SMALLTALK_RESPONSES["greeting"]
+        assert api.title == "Shelf Sense API"
         down = _app(FakeClient(health="down"))
-        assert "Self Search is not reachable" in _text(down)
+        assert "Shelf Sense is not reachable" in _text(down)
 
 
 class TestImageFallback:

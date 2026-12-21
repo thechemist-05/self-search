@@ -1,5 +1,5 @@
 """
-Intent router and handler implementations for Self Search (Phase 7).
+Intent router and handler implementations for Shelf Sense (Phase 7).
 
 Dispatches ``ParsedQuery`` objects to the appropriate handler based on
 ``UserIntent``. Each handler coordinates the retrieval → LLM → evidence-validation
@@ -36,7 +36,7 @@ logger = structlog.get_logger("shelfsense.agent.intent_router")
 
 SMALLTALK_RESPONSES: dict[str, str] = {
     "greeting": (
-        "Hello! I'm Self Search, your evidence-grounded product discovery assistant. "
+        "Hello! I'm Shelf Sense, your evidence-grounded product discovery assistant. "
         "Tell me what you're looking for and I'll find matching products with real "
         "review evidence. What can I help you find today?"
     ),

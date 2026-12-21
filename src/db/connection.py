@@ -1,5 +1,5 @@
 """
-Database connection manager for Self Search.
+Database connection manager for Shelf Sense.
 
 Provides a thread-safe SQLite connection with WAL mode enabled
 for better concurrent read performance.

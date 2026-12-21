@@ -1,5 +1,5 @@
 """
-Integration tests for the complete Self Search Phase 4 retrieval pipeline.
+Integration tests for the complete Shelf Sense Phase 4 retrieval pipeline.
 """
 
 from __future__ import annotations

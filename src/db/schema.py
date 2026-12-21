@@ -1,5 +1,5 @@
 """
-SQLite schema definition for Self Search.
+SQLite schema definition for Shelf Sense.
 
 Contains the complete DDL for all tables defined in the master spec Section 8,
 with proper types, constraints, indexes, and FTS5 virtual tables for full-text search.

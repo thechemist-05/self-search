@@ -370,12 +370,31 @@ class TestFilterRow:
 
 
 class TestThemeAccessibility:
-    def test_every_text_colour_pair_meets_wcag_aa(self) -> None:
-        from frontend.theme import PALETTE, TEXT_PAIRS, contrast_ratio
+    def test_every_text_colour_pair_meets_wcag_aa_in_both_modes(self) -> None:
+        from frontend.theme import PALETTES, TEXT_PAIRS, contrast_ratio
 
-        failing = [(fg, bg, round(contrast_ratio(PALETTE[fg], PALETTE[bg]), 2)) for fg, bg in TEXT_PAIRS
-                   if contrast_ratio(PALETTE[fg], PALETTE[bg]) < 4.5]
+        failing = [(mode, fg, bg, round(contrast_ratio(p[fg], p[bg]), 2)) for mode, p in PALETTES.items()
+                   for fg, bg in TEXT_PAIRS if contrast_ratio(p[fg], p[bg]) < 4.5]
         assert failing == []
+
+    def test_non_text_ui_meets_3_to_1_in_both_modes(self) -> None:
+        from frontend.theme import PALETTES, UI_PAIRS, contrast_ratio
+
+        failing = [(mode, fg, bg) for mode, p in PALETTES.items() for fg, bg in UI_PAIRS
+                   if contrast_ratio(p[fg], p[bg]) < 3.0]
+        assert failing == []
+
+    def test_both_modes_define_the_same_colours(self) -> None:
+        from frontend.theme import PALETTE, PALETTE_DARK
+
+        assert set(PALETTE) == set(PALETTE_DARK)
+
+    def test_css_emits_the_chosen_modes_variables(self) -> None:
+        from frontend.theme import CSS, PALETTE, PALETTE_DARK, css
+
+        assert f"--ss-bg: {PALETTE['bg']};" in css("light") and "color-scheme: light;" in css("light")
+        assert f"--ss-bg: {PALETTE_DARK['bg']};" in css("dark") and "color-scheme: dark;" in css("dark")
+        assert css("nonsense") == css("light") == CSS
 
     def test_streamlit_theme_matches_palette(self) -> None:
         import tomllib
@@ -388,27 +407,31 @@ class TestThemeAccessibility:
         assert theme["base"] == "light"
         assert (theme["primaryColor"], theme["backgroundColor"], theme["secondaryBackgroundColor"],
                 theme["textColor"], theme["borderColor"], theme["linkColor"]) == (
-            PALETTE["cobalt"], PALETTE["cream"], PALETTE["paper"], PALETTE["ink"],
-            PALETTE["widget_border"], PALETTE["cobalt_deep"])
+            PALETTE["accent"], PALETTE["bg"], PALETTE["surface"], PALETTE["text"],
+            PALETTE["border"], PALETTE["accent_text"])
         assert "sidebar" not in theme  # the UI has no sidebar (removed 2026-10-22)
         # Alert colours follow the palette's jobs (caution, problem, info, success).
-        assert (theme["yellowBackgroundColor"], theme["yellowTextColor"]) == (PALETTE["mustard_tint"], PALETTE["mustard_deep"])
-        assert (theme["redBackgroundColor"], theme["redTextColor"]) == (PALETTE["coral_tint"], PALETTE["coral_deep"])
-        assert (theme["blueBackgroundColor"], theme["blueTextColor"]) == (PALETTE["cobalt_tint"], PALETTE["cobalt_deep"])
-        assert (theme["greenBackgroundColor"], theme["greenTextColor"]) == (PALETTE["mint_tint"], PALETTE["mint_deep"])
+        assert (theme["yellowBackgroundColor"], theme["yellowTextColor"]) == (PALETTE["warn_tint"], PALETTE["warn_text"])
+        assert (theme["redBackgroundColor"], theme["redTextColor"]) == (PALETTE["bad_tint"], PALETTE["bad_text"])
+        assert (theme["blueBackgroundColor"], theme["blueTextColor"]) == (PALETTE["accent_tint"], PALETTE["accent_text"])
+        assert (theme["greenBackgroundColor"], theme["greenTextColor"]) == (PALETTE["ok_tint"], PALETTE["ok_text"])
 
-    def test_fonts_are_local_bundled_families_only(self) -> None:
+    def test_fonts_are_bundled_and_served_locally(self) -> None:
         import tomllib
         from pathlib import Path
 
         from frontend.theme import CSS
 
-        theme = tomllib.loads((Path(__file__).resolve().parents[2] / ".streamlit" / "config.toml")
-                              .read_text(encoding="utf-8"))["theme"]
-        assert (theme["font"], theme["headingFont"], theme["codeFont"]) == ("sans-serif", "serif", "monospace")
-        assert "fontFaces" not in theme
-        for family in ('"Source Serif"', '"Source Sans"', '"Source Code Pro"'):
-            assert family in CSS
+        root = Path(__file__).resolve().parents[2]
+        config = tomllib.loads((root / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+        assert config["server"]["enableStaticServing"] is True
+        faces = config["theme"]["fontFaces"]
+        assert {f["family"] for f in faces} == {"Geist", "Geist Mono", "Anton"}
+        for face in faces:
+            assert face["url"].startswith("app/static/fonts/")  # served by Streamlit from frontend/static
+            assert (root / "frontend" / "static" / face["url"].removeprefix("app/static/")).is_file()
+        for licence in ("OFL-Geist.txt", "OFL-Anton.txt"):  # each licence travels with its fonts
+            assert (root / "frontend" / "static" / "fonts" / licence).is_file()
         lowered = CSS.lower()
         assert "@import" not in lowered and "googleapis" not in lowered and "@font-face" not in lowered
         assert "url(\"http" not in lowered and "url(http" not in lowered
@@ -417,55 +440,40 @@ class TestThemeAccessibility:
         from frontend.theme import CSS
 
         assert "outline: none" not in CSS and "outline:none" not in CSS
-        assert ":focus-visible" in CSS and "outline: 3px solid var(--ss-cobalt-deep)" in CSS
+        assert ":focus-visible" in CSS and "outline: 3px solid var(--ss-accent)" in CSS
 
     def test_captions_are_not_faded(self) -> None:
-        # Streamlit renders captions at opacity .6, which drops muted ink below 4.5:1 on cream.
+        # Streamlit renders captions at opacity .6, which drops muted text below 4.5:1.
         from frontend.theme import CSS
 
-        assert '.stCaption p {{ color: var(--ss-ink-muted); opacity: 1; }}'.replace("{{", "{").replace("}}", "}") in CSS
+        assert ".stCaption p { color: var(--ss-text-muted); opacity: 1; }" in CSS
 
     def test_chat_avatars_use_accessible_discs(self) -> None:
-        from frontend.theme import CSS, PALETTE, contrast_ratio
+        from frontend.theme import CSS, PALETTES, contrast_ratio
 
-        assert '[data-testid="stChatMessageAvatarUser"] { background-color: var(--ss-coral-deep)' in CSS
-        assert '[data-testid="stChatMessageAvatarAssistant"] { background-color: var(--ss-cobalt)' in CSS
-        assert contrast_ratio(PALETTE["white"], PALETTE["coral_deep"]) >= 4.5
-        assert contrast_ratio(PALETTE["white"], PALETTE["cobalt"]) >= 4.5
+        assert '[data-testid="stChatMessageAvatarAssistant"] { background-color: var(--ss-accent)' in CSS
+        for p in PALETTES.values():
+            assert contrast_ratio(p["on_accent"], p["accent"]) >= 4.5
 
-    def test_non_text_ui_meets_3_to_1(self) -> None:
-        from frontend.theme import PALETTE, UI_PAIRS, contrast_ratio
-
-        failing = [(fg, bg) for fg, bg in UI_PAIRS if contrast_ratio(PALETTE[fg], PALETTE[bg]) < 3.0]
-        assert failing == []
-
-    def test_no_decorative_layer_or_ambient_animation(self) -> None:
-        # 2026-10-22 redesign: the products are the visuals; no background shapes or drifting animation.
+    def test_no_decorative_page_layer(self) -> None:
+        # The hero glow lives inside the hero; nothing is painted over the whole page.
         from frontend.theme import CSS
 
         assert '[data-testid="stApp"]::before' not in CSS and '[data-testid="stApp"]::after' not in CSS
-        assert "ss-drift" not in CSS and "data:image/svg+xml" not in CSS
+        assert "data:image/svg+xml" not in CSS
 
     def test_reduced_motion_disables_animation(self) -> None:
         from frontend.theme import CSS
 
         block = CSS[CSS.index("@media (prefers-reduced-motion: reduce)"):]
-        assert ".ss-skel i { animation: none !important; }" in block  # the only animation (loading)
+        assert "*, *::before, *::after { animation: none !important; }" in block
+        assert ".ss-skel i { animation: none !important; }" in block
         assert "transition: none !important" in block and "transform: none !important" in block
 
-    def test_no_glass_or_glossy_effects(self) -> None:
+    def test_no_gradient_text(self) -> None:
         from frontend.theme import CSS
 
-        lowered = CSS.lower()
-        assert "backdrop-filter" not in lowered and "linear-gradient" not in lowered and "radial-gradient" not in lowered
-
-    def test_category_accents_are_stable(self) -> None:
-        from frontend.theme import category_accent
-
-        assert category_accent("Electronics") == "cobalt"
-        assert category_accent("Sports_and_Outdoors") == "mint"
-        assert category_accent("Kitchen") == category_accent("kitchen") in ("lavender", "mustard", "coral", "cobalt", "mint")
-        assert category_accent(None) == "cobalt"
+        assert "background-clip: text" not in CSS and "-webkit-text-fill-color" not in CSS
 
     def test_claim_tone_never_marks_unverified_as_ok(self) -> None:
         from frontend.view_models import claim_tone

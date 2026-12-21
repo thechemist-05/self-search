@@ -1,5 +1,5 @@
 """
-Typed numeric claim extraction and database verification for Self Search (Phase 6).
+Typed numeric claim extraction and database verification for Shelf Sense (Phase 6).
 
 Extracts prices, ratings, review counts, and specifications from claim text,
 cross-referencing them against SQLite database records.
@@ -74,7 +74,7 @@ class NumericExtractor:
 
     @classmethod
     def extract_prices(cls, text: str) -> list[float]:
-        """Foreign-currency (dollar) amounts. Self Search shows prices only in INR, so any
+        """Foreign-currency (dollar) amounts. Shelf Sense shows prices only in INR, so any
         such amount in a claim is a mismatch (``NumericVerifier``)."""
         prices: list[float] = []
         for match in cls.PRICE_PATTERN.finditer(text):
@@ -169,7 +169,7 @@ class NumericVerifier:
                     database_value=None,
                     is_match=False,
                     status="NUMERIC_MISMATCH",
-                    details=f"Claim states a foreign-currency price ({p:,.2f}); Self Search shows prices only in INR.",
+                    details=f"Claim states a foreign-currency price ({p:,.2f}); Shelf Sense shows prices only in INR.",
                 )
             )
 

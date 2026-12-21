@@ -4,7 +4,7 @@
 
 ## Network exposure (reviewed 2026-10-19)
 
-Self Search is a **local, single-user academic prototype**. By default every launch method is reachable from this machine only.
+Shelf Sense is a **local, single-user academic prototype**. By default every launch method is reachable from this machine only.
 
 | Launch method | Binds to | Reachable from the LAN? |
 |---|---|---|
@@ -23,7 +23,7 @@ Inside the container uvicorn listens on `0.0.0.0`. That is the container's own i
 - **Unset by default** for local development (`API_KEY=${API_KEY:-}` in compose).
 - `GET /health` is always open. It reveals only database and Ollama availability and the number of active sessions.
 
-**Before making Self Search reachable from any other machine** (binding to a LAN interface, `0.0.0.0`, or a reverse proxy):
+**Before making Shelf Sense reachable from any other machine** (binding to a LAN interface, `0.0.0.0`, or a reverse proxy):
 
 1. Set a long random `API_KEY`, e.g. `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
 2. Bind to a specific trusted interface rather than `0.0.0.0`, and keep the host firewall on.
@@ -96,4 +96,4 @@ python scripts/verify_index_manifest.py --check --db data/experiments/<run-id>/s
 - **The Streamlit UI has no authentication.** If its port is exposed, anyone reaching it can use the API through it.
 - **No rate limiting or audit log.**
 
-These are acceptable only for local use. Making Self Search multi-user would require real authentication and per-user authorisation, which is a design change for a future phase.
+These are acceptable only for local use. Making Shelf Sense multi-user would require real authentication and per-user authorisation, which is a design change for a future phase.

@@ -1,5 +1,5 @@
 """
-Evaluation script for Phase 6 Evidence Validation in Self Search.
+Evaluation script for Phase 6 Evidence Validation in Shelf Sense.
 
 Evaluates EvidenceValidator against the curated benchmark dataset
 in `tests/fixtures/evidence_validation_cases.json`.

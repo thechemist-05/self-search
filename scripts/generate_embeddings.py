@@ -1,5 +1,5 @@
 # scripts/generate_embeddings.py
-"""Rebuild the product and review vector indexes from the Self Search database.
+"""Rebuild the product and review vector indexes from the Shelf Sense database.
 
 1. Opens the database named by ``SHELFSENSE_DB_PATH`` (read-only).
 2. Embeds every product (title + description) and review (text) with one
@@ -208,7 +208,7 @@ def rebuild_indexes(
 
 
 def main(argv: Optional[List[str]] = None) -> None:
-    parser = argparse.ArgumentParser(description="Rebuild Self Search product and review indexes")
+    parser = argparse.ArgumentParser(description="Rebuild Shelf Sense product and review indexes")
     parser.add_argument("--overwrite", action="store_true", help="replace existing indexes in the directory")
     args = parser.parse_args(argv)
     manifest = rebuild_indexes(overwrite=args.overwrite)

@@ -1,6 +1,6 @@
-# Self Search Demo Runbook
+# Shelf Sense Demo Runbook
 
-How to run and present Self Search, an evidence-grounded conversational product discovery assistant, for a live academic demonstration. Everything runs locally: no API keys and no cloud services. Product photos are the only part that needs internet (see below).
+How to run and present Shelf Sense, an evidence-grounded conversational product discovery assistant, for a live academic demonstration. Everything runs locally: no API keys and no cloud services. Product photos are the only part that needs internet (see below).
 
 ## 1. Requirements
 
@@ -56,7 +56,7 @@ No API key is configured by default. If you set `API_KEY` for the API, give the 
 curl.exe http://127.0.0.1:8000/health
 # {"status":"ok","database":"connected","ollama":"available","active_sessions":0}
 ```
-The page shows a warning only when something is wrong: "Self Search is not reachable" or "The AI model is offline …".
+The page shows a warning only when something is wrong: "Shelf Sense is not reachable" or "The AI model is offline …".
 
 ## 3. Timing to expect
 
@@ -132,7 +132,7 @@ Refreshing the browser starts a new conversation, and restarting the API starts 
 | `run_demo.ps1`: "Index manifest does not match the database" | The database and indexes differ. Do not start; see `deployment.md`. |
 | Warning: "The AI model is offline …" | Ollama is not running. Start the Ollama app and check `curl.exe http://localhost:11434/api/tags`. |
 | "The answer took too long, so the request was stopped" | The model is busy or slow. Wait, then retry, and avoid several searches at once. |
-| "Self Search is not reachable" | The API is not running. Check `%TEMP%\shelfsense-demo\api.log` and restart (section 6). |
+| "Shelf Sense is not reachable" | The API is not running. Check `%TEMP%\shelfsense-demo\api.log` and restart (section 6). |
 | Product cards show "Image unavailable" | No internet, or the product has no valid photo in the source (2.7% of products); search still works. |
 | UI shows a `TypeError` or old controls | A stale Streamlit process. Restart both services (section 6). |
 

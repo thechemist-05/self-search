@@ -1,5 +1,5 @@
 """
-Prompt templates for query understanding in Self Search (Phase 7).
+Prompt templates for query understanding in Shelf Sense (Phase 7).
 
 These prompts are exclusively for *parsing user intent and constraints*.
 They are intentionally separate from the answer-generation prompts in
@@ -13,7 +13,7 @@ from typing import Optional
 
 
 QUERY_PARSE_SYSTEM_PROMPT = """\
-You are the query understanding module of ShelfSense, an evidence-grounded product discovery assistant.
+You are the query understanding module of Shelf Sense, an evidence-grounded product discovery assistant.
 
 Your ONLY job is to analyse the user's message and output a JSON object describing their intent and constraints.
 You do NOT answer the user's question. You do NOT provide product recommendations. You ONLY parse.

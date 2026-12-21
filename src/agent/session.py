@@ -1,5 +1,5 @@
 """
-Session state management for Self Search conversations (Phase 7).
+Session state management for Shelf Sense conversations (Phase 7).
 
 Provides in-memory, per-conversation state tracking including:
 - Active metadata filters (accumulated across refinements)

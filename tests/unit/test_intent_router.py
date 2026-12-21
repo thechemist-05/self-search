@@ -1,5 +1,5 @@
 """
-Unit tests for Self Search Phase 7 Intent Router.
+Unit tests for Shelf Sense Phase 7 Intent Router.
 
 Tests dispatching for all 7 user intents, verification that the evidence
 validation pipeline is enforced for answer-generating intents, and that

@@ -1,5 +1,5 @@
 """
-Reciprocal Rank Fusion (RRF) for Self Search hybrid retrieval.
+Reciprocal Rank Fusion (RRF) for Shelf Sense hybrid retrieval.
 
 Combines multiple ranked candidate lists (e.g. semantic FAISS and keyword BM25)
 using the standard Reciprocal Rank Fusion formula:

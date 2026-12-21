@@ -213,7 +213,7 @@ class TestUiTimeoutMessage:
             self._client(requests.ReadTimeout("read timed out")).chat("shoes")
         assert exc.value.kind == "timeout" and "120" in exc.value.detail
         msg = error_message("timeout")
-        assert "took too long" in msg and "Self Search is running" in msg and "not reachable" not in msg
+        assert "took too long" in msg and "Shelf Sense is running" in msg and "not reachable" not in msg
 
     @pytest.mark.parametrize("failure", [requests.ConnectionError("refused"), requests.ConnectTimeout("connect")])
     def test_connection_failures_are_unreachable(self, failure: Exception) -> None:

@@ -29,7 +29,7 @@ PROJECT_ROOT = _find_project_root()
 
 
 class Settings(BaseSettings):
-    """Self Search application settings.
+    """Shelf Sense application settings.
 
     Values are loaded in order of priority:
     1. Environment variables (highest)

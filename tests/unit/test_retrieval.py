@@ -1,5 +1,5 @@
 """
-Unit tests for Self Search Phase 4 retrieval components.
+Unit tests for Shelf Sense Phase 4 retrieval components.
 """
 
 from __future__ import annotations

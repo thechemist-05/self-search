@@ -1,5 +1,5 @@
 """
-Evidence Validator for Self Search (Phase 6).
+Evidence Validator for Shelf Sense (Phase 6).
 
 Scrutinises structured LLM answers against supplied evidence packs and the SQLite catalog:
 1. Validates that citation IDs exist and belong to the correct candidate product.

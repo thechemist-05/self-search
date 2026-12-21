@@ -1,5 +1,5 @@
 """
-Structured prompt construction for Self Search LLM generation (Phase 5).
+Structured prompt construction for Shelf Sense LLM generation (Phase 5).
 
 Injects user questions, constraints, candidate products, and token-budgeted
 evidence packs into a clear, instruction-grounded system and user prompt.
@@ -22,7 +22,7 @@ from src.pricing.fx import format_inr
 from src.retrieval.filters import MetadataFilter
 
 
-SYSTEM_PROMPT = """You are ShelfSense, an expert evidence-grounded conversational product discovery assistant.
+SYSTEM_PROMPT = """You are Shelf Sense, an expert evidence-grounded conversational product discovery assistant.
 Your goal is to answer the user's shopping inquiry using ONLY the retrieved product records and review evidence provided.
 
 CRITICAL RULES:

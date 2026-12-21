@@ -1,4 +1,4 @@
-# Self Search
+# Shelf Sense
 
 ## Purpose
 Academic project: a local, evidence-grounded conversational product discovery

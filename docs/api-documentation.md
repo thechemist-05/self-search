@@ -1,6 +1,6 @@
 # API Documentation
 
-Self Search backend: FastAPI app in `src/api/app.py` (version `0.2.0`).
+Shelf Sense backend: FastAPI app in `src/api/app.py` (version `0.2.0`).
 
 Run locally:
 

@@ -1,5 +1,5 @@
 """
-Agent controller orchestrating the Self Search conversational pipeline (Phase 7).
+Agent controller orchestrating the Shelf Sense conversational pipeline (Phase 7).
 
 Coordinates:
 1. Session management (load/create session, history tracking)

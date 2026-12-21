@@ -16,7 +16,7 @@ Unsupported claims are shown with an `[UNVERIFIED]` prefix (flag mode). This is 
 
 ## Security model
 
-- **No user accounts or profiles** (removed 2026-10-21). Self Search stores no personal data, so there is no per-user data to protect or authorise.
+- **No user accounts or profiles** (removed 2026-10-21). Shelf Sense stores no personal data, so there is no per-user data to protect or authorise.
 - **Only one access control exists:** the optional, shared `API_KEY` header. It is off by default.
 - **Network exposure (fixed 2026-10-19).** `docker-compose.yml` now publishes both ports on `127.0.0.1` only, and a test enforces it. Direct uvicorn launches bind to `127.0.0.1`, verified as refused on the LAN address. A manual `docker run -p 8000:8000` would still expose all interfaces. See [deployment.md](deployment.md). `API_KEY` remains unset by default for local use and must be set before any wider exposure.
 - **Concurrency (defect found in Phase 9, fixed with approved Option A).** The API shares one SQLite connection across worker threads. Before the fix, overlapping requests got wrong or empty results (1,833 of 4,000 concurrent queries). Now:
@@ -34,7 +34,7 @@ Unsupported claims are shown with an `[UNVERIFIED]` prefix (flag mode). This is 
 ## Catalogue and relevance limits (Phase 9 relevance fix)
 
 - **Sample data only.** The catalogue is 20 hand-written products (`test-fixture`); no licensed dataset was ever ingested (see [data-sources.md](data-sources.md)). Most real requests will correctly get "no product meets all of your requirements".
-- **USD only, no conversion.** All prices are USD. A budget stated in another currency (e.g. rupees) is reported as not applied, and the user is asked to restate it. Self Search has no exchange-rate data and never converts or guesses.
+- **USD only, no conversion.** All prices are USD. A budget stated in another currency (e.g. rupees) is reported as not applied, and the user is asked to restate it. Shelf Sense has no exchange-rate data and never converts or guesses.
 - **Product types are lexical.** A type is matched by whole words in the title or description, using a curated synonym list. "laptop" also matches *Laptop Stand*. Unlisted types requested through the LLM parser are matched literally. Judgement calls: running shoes count as footwear satisfying "sneakers"; earbuds count as headphones.
 - **Offline ranking is weak.** The vector index is 64-d feature hashing (no embedding model installed). Hard constraints stop it from causing *wrong* results, and hash-only matches are dropped when no product type is given, but ranking *within* valid products is modest. Queries using words absent from the catalogue (e.g. "morning run") can return nothing.
 - **Exclusions are mention-based.** "without RGB" removes products whose title or description mention RGB. It does not prove the remaining products lack the feature.

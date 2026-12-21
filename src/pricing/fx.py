@@ -1,6 +1,6 @@
 """Documented exchange rates and INR formatting (2026-10-23).
 
-Self Search shows every product price in Indian rupees. A source price in another
+Shelf Sense shows every product price in Indian rupees. A source price in another
 currency is converted only with a rate from ``config/exchange_rates.toml`` (official
 source, stated date, recorded provenance). A currency without a valid rate is never
 converted, so its products have no INR price ("Price unavailable"). Nothing is guessed.

@@ -1,5 +1,5 @@
 # src/api/app.py
-"""FastAPI backend for Self Search.
+"""FastAPI backend for Shelf Sense.
 
 Endpoints:
 - POST /chat          – Conversational product discovery endpoint (Phase 7). Searches are
@@ -60,7 +60,7 @@ async def _lifespan(_app: FastAPI):
     yield
 
 
-app = FastAPI(title="Self Search API", version="0.2.0", lifespan=_lifespan)
+app = FastAPI(title="Shelf Sense API", version="0.2.0", lifespan=_lifespan)
 
 
 # ---------------------------------------------------------------------------
@@ -195,7 +195,7 @@ def chat(
     request: ChatRequest,
     controller: AgentController = Depends(get_agent_controller),
 ) -> AgentResponse:
-    """Main conversational endpoint for Self Search.
+    """Main conversational endpoint for Shelf Sense.
 
     Parses user query, routes intent, executes retrieval, generates answer,
     validates evidence, and maintains conversational session state.

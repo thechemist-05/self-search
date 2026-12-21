@@ -1,5 +1,5 @@
 """
-Pydantic schemas for structured LLM output in Self Search (Phase 5).
+Pydantic schemas for structured LLM output in Shelf Sense (Phase 5).
 
 Strictly matches the output schema defined in docs/master-spec.md Section 10.
 """

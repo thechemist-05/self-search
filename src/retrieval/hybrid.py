@@ -1,5 +1,5 @@
 """
-Hybrid product retrieval pipeline for Self Search (Phase 4).
+Hybrid product retrieval pipeline for Shelf Sense (Phase 4).
 
 Coordinates semantic retrieval (FAISS), keyword retrieval (SQLite FTS5 BM25),
 metadata filtering, Reciprocal Rank Fusion (RRF), and optional Cross-Encoder reranking.

@@ -1,15 +1,15 @@
 # frontend/app.py
-"""Self Search shopping assistant UI.
+"""Shelf Sense shopping assistant UI.
 
 Run:  streamlit run frontend/app.py
-Talks to the Self Search API at SHELFSENSE_API_URL (default http://127.0.0.1:8000)
+Talks to the Shelf Sense API at SHELFSENSE_API_URL (default http://127.0.0.1:8000)
 using only its documented JSON contract. Product facts come from the API's
 database-backed ``products``; claims are shown with their validation status.
 
-Layout: compact header (brand + New search), a short hero before the first search,
-one search box (searches and follow-up questions), active-filter chips, the latest
-answer with its exact matches, earlier answers on request, one footer disclaimer.
-No sidebar.
+Layout: a sticky header (brand, light/dark toggle, New search), a hero before the first
+search, one search box (searches and follow-up questions; "/" focuses it), active-filter
+chips, the latest answer with its exact matches, earlier answers on request. No sidebar.
+The page opens in light mode; the toggle switches to dark for the rest of the session.
 
 Searches show their products as soon as retrieval finishes (no model call). The AI
 summary is optional: "Summarise reviews" runs it in the background while the
@@ -29,10 +29,10 @@ if _ROOT not in sys.path:
 import streamlit as st  # noqa: E402
 
 from frontend import state  # noqa: E402
+from frontend.components.hero import HERO_HTML, PARALLAX_SCRIPT  # noqa: E402
 from frontend.components.turn import render_turn  # noqa: E402
-from frontend.theme import CSS  # noqa: E402
+from frontend.theme import BRAND_MARK, css  # noqa: E402
 from frontend.view_models import (  # noqa: E402
-    DISCLAIMER,
     broaden_options,
     filter_row,
     html_text,
@@ -53,29 +53,43 @@ EXAMPLES = [
 SEARCH_INTENTS = ("PRODUCT_SEARCH", "REFINE_SEARCH")
 SUMMARY_POLL_S = 2.0
 
-st.set_page_config(page_title="Self Search", page_icon=":material/checkroom:", layout="wide", initial_sidebar_state="collapsed")
-st.markdown(CSS, unsafe_allow_html=True)
+st.set_page_config(page_title="Shelf Sense", page_icon=":material/checkroom:", layout="wide", initial_sidebar_state="collapsed")
 state.init_state()
 ss = st.session_state
+ss.setdefault("theme", "light")
+st.markdown(css(ss["theme"]), unsafe_allow_html=True)
 health = state.health()
 
+
+def _toggle_theme() -> None:
+    ss["theme"] = "light" if ss["theme"] == "dark" else "dark"
+
 # ---- Header ------------------------------------------------------------------
-brand, action = st.columns([6, 1], vertical_alignment="center")
-brand.markdown('<div class="ss-brand">Self <span>Search</span></div>', unsafe_allow_html=True)
+brand, theme_col, action = st.columns([7, 1.2, 1.6], vertical_alignment="center", gap="small")
+brand.markdown(f'<div class="ss-brand">{BRAND_MARK}<span class="ss-brand-word">Shelf <span>Sense</span></span></div>',
+               unsafe_allow_html=True)
+dark = ss["theme"] == "dark"
+theme_col.button("Light" if dark else "Dark", key="theme-toggle", on_click=_toggle_theme,
+                 icon=":material/light_mode:" if dark else ":material/dark_mode:",
+                 help="Switch to light mode" if dark else "Switch to dark mode", width="stretch")
 if ss["messages"] or ss["pending"]:
     action.button("New search", key="new-search", on_click=state.new_search, icon=":material/refresh:",
                   width="stretch")
-st.markdown('<div class="ss-rule"></div>', unsafe_allow_html=True)
+
+# "/" anywhere outside a text field puts the cursor in the search box (registered once per page).
+st.html(
+    "<script>if (!window.__ssSlash) { window.__ssSlash = true; document.addEventListener('keydown', (e) => {"
+    "if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey) return;"
+    "const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;"
+    "const box = document.querySelector('.st-key-hero-query input'); if (!box) return;"
+    "e.preventDefault(); box.focus(); }); }</script>",
+    unsafe_allow_javascript=True,
+)
 
 # ---- Hero (only before the first search) ---------------------------------------
 if not ss["messages"] and not ss["pending"]:
-    st.markdown(
-        '<div class="ss-eyebrow">Fashion search, backed by customer reviews</div>'
-        '<h1 class="ss-hero-title">Find the saree, jhumkas or heels you have in mind</h1>'
-        '<p class="ss-hero-sub">Describe it in your own words, with colour, budget or brand, and see only '
-        "the products that match, with the customer reviews behind every claim.</p>",
-        unsafe_allow_html=True,
-    )
+    st.markdown(HERO_HTML, unsafe_allow_html=True)
+    st.html(PARALLAX_SCRIPT, unsafe_allow_javascript=True)
 
 # ---- Search ------------------------------------------------------------------
 asking = ss["ask_about"]
@@ -141,7 +155,7 @@ if chip_row:
 
 # ---- Problems only -------------------------------------------------------------
 if health is None:
-    st.error("Self Search is not reachable. Start the backend, then reload this page.", icon=":material/error:")
+    st.error("Shelf Sense is not reachable. Start the backend, then reload this page.", icon=":material/error:")
 elif health.get("ollama") != "available":
     st.warning("The AI model is offline, so answers are built directly from the reviews.", icon=":material/cloud_off:")
 
@@ -222,4 +236,3 @@ if history:
             st.divider()
             _exchange(*item, latest=False)
 
-st.markdown(f'<div class="ss-footer">{html_text(DISCLAIMER)}</div>', unsafe_allow_html=True)

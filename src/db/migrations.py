@@ -1,5 +1,5 @@
 """
-Database migration runner for Self Search.
+Database migration runner for Shelf Sense.
 
 Creates the version 1 baseline schema on a fresh database, then applies
 incremental steps from ``MIGRATIONS`` in order. Each step runs in its own

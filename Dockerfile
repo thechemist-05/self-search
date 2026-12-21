@@ -1,5 +1,5 @@
 # Dockerfile
-# Multi‑stage build for Self Search API + UI
+# Multi‑stage build for Shelf Sense API + UI
 
 # ---------- Builder stage ----------
 FROM python:3.11-slim AS builder

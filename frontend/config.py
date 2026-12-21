@@ -1,7 +1,7 @@
 """Frontend configuration, read from environment variables (Phase 9).
 
 The API key is used only by the Streamlit server process when it calls the
-Self Search API. It is never rendered into the page or sent to the browser.
+Shelf Sense API. It is never rendered into the page or sent to the browser.
 """
 
 from __future__ import annotations

@@ -1,5 +1,5 @@
 # requirements.txt
-# Self Search - Phase 0 dependencies
+# Shelf Sense - Phase 0 dependencies
 # Core
 pydantic>2.0,<3.0
 pydantic-settings>2.0,<3.0

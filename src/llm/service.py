@@ -1,5 +1,5 @@
 """
-LLM Generation Service for Self Search (Phase 5).
+LLM Generation Service for Shelf Sense (Phase 5).
 
 Coordinates structured prompt construction, local model inference, JSON schema
 validation, retry loop on malformed outputs, latency logging, and safe fallback generation.

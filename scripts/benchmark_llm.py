@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Benchmark local Ollama models on the full Self Search answer pipeline.
+"""Benchmark local Ollama models on the full Shelf Sense answer pipeline.
 
 Usage:
     python scripts/benchmark_llm.py --models llama3.2:3b llama3.2:1b \

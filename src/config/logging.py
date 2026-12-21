@@ -1,5 +1,5 @@
 """
-Structured logging setup for Self Search.
+Structured logging setup for Shelf Sense.
 
 Provides JSON or human-readable console logging via structlog.
 All log entries include timestamps, log level, and the logger name.

@@ -88,7 +88,7 @@ class TestIngestionPipeline:
         stats = generate_statistics(populated_db)
         report = format_report(stats)
         assert isinstance(report, str)
-        assert "# Self Search Data Statistics Report" in report
+        assert "# Shelf Sense Data Statistics Report" in report
         assert "20" in report  # product count
         assert "100" in report  # review count
 
